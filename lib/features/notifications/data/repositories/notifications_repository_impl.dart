@@ -64,28 +64,6 @@ class NotificationsRepositoryImpl implements NotificationsRepository {
   }
 
   @override
-  Future<void> sendNotification({
-    required String type,
-    required String title,
-    required String message,
-    required List<int> userIds,
-    Map<String, dynamic>? data,
-  }) async {
-    try {
-      await remoteDataSource.sendNotification(
-        type: type,
-        title: title,
-        message: message,
-        userIds: userIds,
-        data: data,
-      );
-    } catch (e) {
-      // We don't return Either here to keep it simple for the workaround,
-      // but we could if needed. For now, just let it fail or log.
-    }
-  }
-
-  @override
   Stream<NotificationEntity> get notificationStream =>
       webSocketDataSource.notificationStream;
 

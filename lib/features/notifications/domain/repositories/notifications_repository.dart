@@ -18,14 +18,6 @@ abstract class NotificationsRepository {
   /// Mark all notifications as read
   Future<Either<Failure, void>> markAllAsRead();
 
-  Future<void> sendNotification({
-    required String type,
-    required String title,
-    required String message,
-    required List<int> userIds,
-    Map<String, dynamic>? data,
-  });
-
   /// Real-time notification stream from WebSocket
   Stream<NotificationEntity> get notificationStream;
 

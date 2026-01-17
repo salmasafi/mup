@@ -1,0 +1,164 @@
+﻿Analyzing mup...                                                
+
+  error - The name 'InvalidType' isn't a type, so it can't be used as a type argument - lib\core\di\injection_container.config.dart:105:58 - non_type_as_type_argument
+  error - The name 'InvalidType' isn't a type, so it can't be used as a type argument - lib\core\di\injection_container.config.dart:112:36 - non_type_as_type_argument
+  error - The name 'InvalidType' isn't a type, so it can't be used as a type argument - lib\core\di\injection_container.config.dart:125:12 - non_type_as_type_argument
+  error - The name 'InvalidType' isn't a type, so it can't be used as a type argument - lib\core\di\injection_container.config.dart:126:12 - non_type_as_type_argument
+  error - The name 'InvalidType' isn't a type, so it can't be used as a type argument - lib\core\di\injection_container.config.dart:127:12 - non_type_as_type_argument
+  error - The name 'InvalidType' isn't a type, so it can't be used as a type argument - lib\core\di\injection_container.config.dart:128:12 - non_type_as_type_argument
+  error - The name 'InvalidType' isn't a type, so it can't be used as a type argument - lib\core\di\injection_container.config.dart:129:12 - non_type_as_type_argument
+  error - The name 'InvalidType' isn't a type, so it can't be used as a type argument - lib\core\di\injection_container.config.dart:130:12 - non_type_as_type_argument
+  error - The name 'InvalidType' isn't a type, so it can't be used as a type argument - lib\core\di\injection_container.config.dart:137:37 - non_type_as_type_argument
+   info - The imported package 'http' isn't a dependency of the importing package - lib\core\services\api_service.dart:3:8 - depend_on_referenced_packages
+   info - Use 'const' with the constructor to improve performance - lib\core\theme\app_theme.dart:22:18 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\core\theme\app_theme.dart:26:16 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\core\theme\app_theme.dart:27:22 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\core\theme\app_theme.dart:32:19 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\core\theme\app_theme.dart:36:19 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\core\theme\app_theme.dart:40:20 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\core\theme\app_theme.dart:44:18 - prefer_const_constructors
+   info - The type parameter name 'Type' matches a visible type name - lib\core\usecase\usecase.dart:4:24 - avoid_types_as_parameter_names
+   info - Use 'const' with the constructor to improve performance - lib\core\widgets\custom_button.dart:33:21 - prefer_const_constructors
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\core\widgets\custom_search_bar.dart:26:40 - deprecated_member_use
+   info - Use 'const' with the constructor to improve performance - lib\features\auth\data\datasources\auth_remote_data_source.dart:34:17 - prefer_const_constructors
+  error - Target of URI doesn't exist: '../domain/repositories/auth_repository.dart' - lib\features\auth\presentation\cubit\auth_cubit.dart:5:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../domain/usecases/login_usecase.dart' - lib\features\auth\presentation\cubit\auth_cubit.dart:6:8 - uri_does_not_exist
+  error - Undefined class 'LoginUseCase' - lib\features\auth\presentation\cubit\auth_cubit.dart:12:9 - undefined_class
+  error - The method 'LoginParams' isn't defined for the type 'AuthCubit' - lib\features\auth\presentation\cubit\auth_cubit.dart:19:7 - undefined_method
+  error - Undefined class 'LoginResponse' - lib\features\auth\presentation\cubit\auth_state.dart:15:9 - undefined_class
+   info - Use 'const' with the constructor to improve performance - lib\features\auth\presentation\views\login_screen.dart:62:19 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\auth\presentation\views\login_screen.dart:63:19 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\features\auth\presentation\views\login_screen.dart:66:19 - prefer_const_literals_to_create_immutables
+   info - Use 'const' with the constructor to improve performance - lib\features\auth\presentation\views\login_screen.dart:67:13 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\auth\presentation\views\login_screen.dart:68:13 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\auth\presentation\views\login_screen.dart:69:13 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\features\auth\presentation\views\login_screen.dart:71:18 - prefer_const_literals_to_create_immutables
+   info - Use 'const' with the constructor to improve performance - lib\features\auth\presentation\views\login_screen.dart:99:13 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\auth\presentation\views\login_screen.dart:100:13 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\auth\presentation\views\login_screen.dart:160:16 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\auth\presentation\views\login_screen.dart:167:21 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\auth\presentation\views\login_screen.dart:173:21 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\auth\presentation\views\login_screen.dart:227:31 - prefer_const_constructors
+   info - Use 'whereType' to select elements of a given type - lib\features\department\data\datasources\department_remote_data_source.dart:37:40 - prefer_iterable_wheretype
+   info - Use 'const' with the constructor to improve performance - lib\features\department\data\datasources\department_remote_data_source.dart:41:21 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\department\data\datasources\department_remote_data_source.dart:47:17 - prefer_const_constructors
+  error - Target of URI doesn't exist: '../domain/entities/department_entity.dart' - lib\features\department\presentation\cubit\department_cubit.dart:5:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../domain/usecases/get_departments_usecase.dart' - lib\features\department\presentation\cubit\department_cubit.dart:6:8 - uri_does_not_exist
+  error - Undefined class 'GetDepartmentsUseCase' - lib\features\department\presentation\cubit\department_cubit.dart:12:9 - undefined_class
+  error - The name 'Department' isn't a type, so it can't be used as a type argument - lib\features\department\presentation\cubit\department_state.dart:14:14 - non_type_as_type_argument
+   info - Use 'whereType' to select elements of a given type - lib\features\employee\data\datasources\employee_remote_data_source.dart:39:40 - prefer_iterable_wheretype
+   info - Use 'const' with the constructor to improve performance - lib\features\employee\data\datasources\employee_remote_data_source.dart:43:21 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\employee\data\datasources\employee_remote_data_source.dart:49:17 - prefer_const_constructors
+  error - Target of URI doesn't exist: '../domain/entities/employee_entity.dart' - lib\features\employee\presentation\cubit\employee_cubit.dart:5:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../domain/usecases/get_employees_usecase.dart' - lib\features\employee\presentation\cubit\employee_cubit.dart:6:8 - uri_does_not_exist
+  error - Undefined class 'GetEmployeesUseCase' - lib\features\employee\presentation\cubit\employee_cubit.dart:12:9 - undefined_class
+  error - The name 'Employee' isn't a type, so it can't be used as a type argument - lib\features\employee\presentation\cubit\employee_state.dart:14:14 - non_type_as_type_argument
+   info - Use 'const' with the constructor to improve performance - lib\features\home\presentation\views\home_screen.dart:53:26 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\home\presentation\views\home_screen.dart:120:21 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\home\presentation\views\home_screen.dart:121:21 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\features\home\presentation\views\home_screen.dart:124:21 - prefer_const_literals_to_create_immutables
+   info - Use 'const' with the constructor to improve performance - lib\features\home\presentation\views\home_screen.dart:126:15 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\home\presentation\views\home_screen.dart:127:15 - prefer_const_constructors
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\home\presentation\views\home_screen.dart:408:40 - deprecated_member_use
+   info - Use 'const' with the constructor to improve performance - lib\features\notifications\data\datasources\notifications_remote_data_source.dart:45:15 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\notifications\data\datasources\notifications_remote_data_source.dart:59:15 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\notifications\data\datasources\notifications_remote_data_source.dart:73:15 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\notifications\data\datasources\notifications_remote_data_source.dart:85:15 - prefer_const_constructors
+   info - The prefix 'IO' isn't a lower_case_with_underscores identifier - lib\features\notifications\data\datasources\notifications_websocket_data_source.dart:4:60 - library_prefixes
+   info - The private field _currentNotifications could be 'final' - lib\features\notifications\presentation\cubit\notifications_cubit.dart:26:28 - prefer_final_fields
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\features\notifications\presentation\cubit\notifications_cubit.dart:270:13 - prefer_const_literals_to_create_immutables
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\notifications\presentation\widgets\notification_item.dart:29:34 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\notifications\presentation\widgets\notification_item.dart:40:36 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\notifications\presentation\widgets\notification_item.dart:64:61 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\notifications\presentation\widgets\notification_item.dart:101:58 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\notifications\presentation\widgets\notification_item.dart:150:22 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\notifications\presentation\widgets\notification_item.dart:152:41 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\notifications\presentation\widgets\notifications_page.dart:103:47 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\notifications\presentation\widgets\notifications_page.dart:181:40 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\notifications\presentation\widgets\notifications_page.dart:186:33 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\notifications\presentation\widgets\notifications_page.dart:257:37 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\notifications\presentation\widgets\notifications_page.dart:299:63 - deprecated_member_use
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\data\datasources\ticket_remote_data_source.dart:52:15 - prefer_const_constructors
+   info - Statements in an if should be enclosed in a block - lib\features\ticket\data\datasources\ticket_remote_data_source.dart:72:13 - curly_braces_in_flow_control_structures
+   info - Don't invoke 'print' in production code - lib\features\ticket\data\datasources\ticket_remote_data_source.dart:88:11 - avoid_print
+   info - Statements in an if should be enclosed in a block - lib\features\ticket\data\datasources\ticket_remote_data_source.dart:110:13 - curly_braces_in_flow_control_structures
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\data\datasources\ticket_remote_data_source.dart:186:31 - prefer_const_constructors
+  error - Target of URI doesn't exist: '../domain/usecases/get_tickets_usecase.dart' - lib\features\ticket\presentation\cubit\ticket_cubit.dart:4:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../domain/usecases/manage_ticket_usecase.dart' - lib\features\ticket\presentation\cubit\ticket_cubit.dart:5:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../domain/usecases/misc_ticket_usecase.dart' - lib\features\ticket\presentation\cubit\ticket_cubit.dart:6:8 - uri_does_not_exist
+  error - Undefined class 'GetTicketsUseCase' - lib\features\ticket\presentation\cubit\ticket_cubit.dart:12:9 - undefined_class
+  error - Undefined class 'CreateTicketUseCase' - lib\features\ticket\presentation\cubit\ticket_cubit.dart:13:9 - undefined_class
+  error - Undefined class 'UpdateTicketUseCase' - lib\features\ticket\presentation\cubit\ticket_cubit.dart:14:9 - undefined_class
+  error - Undefined class 'DeleteTicketUseCase' - lib\features\ticket\presentation\cubit\ticket_cubit.dart:15:9 - undefined_class
+  error - Undefined class 'AddCommentUseCase' - lib\features\ticket\presentation\cubit\ticket_cubit.dart:16:9 - undefined_class
+  error - Undefined class 'DownloadAttachmentUseCase' - lib\features\ticket\presentation\cubit\ticket_cubit.dart:17:9 - undefined_class
+  error - The method 'GetTicketsParams' isn't defined for the type 'TicketCubit' - lib\features\ticket\presentation\cubit\ticket_cubit.dart:31:7 - undefined_method
+  error - The method 'CreateTicketParams' isn't defined for the type 'TicketCubit' - lib\features\ticket\presentation\cubit\ticket_cubit.dart:56:7 - undefined_method
+  error - The method 'UpdateTicketParams' isn't defined for the type 'TicketCubit' - lib\features\ticket\presentation\cubit\ticket_cubit.dart:74:7 - undefined_method
+  error - The method 'DeleteTicketParams' isn't defined for the type 'TicketCubit' - lib\features\ticket\presentation\cubit\ticket_cubit.dart:83:46 - undefined_method
+  error - The method 'AddCommentParams' isn't defined for the type 'TicketCubit' - lib\features\ticket\presentation\cubit\ticket_cubit.dart:92:7 - undefined_method
+  error - The method 'DownloadAttachmentParams' isn't defined for the type 'TicketCubit' - lib\features\ticket\presentation\cubit\ticket_cubit.dart:118:7 - undefined_method
+  error - Target of URI doesn't exist: '../domain/entities/ticket_entity.dart' - lib\features\ticket\presentation\cubit\ticket_state.dart:3:8 - uri_does_not_exist
+  error - The name 'Ticket' isn't a type, so it can't be used as a type argument - lib\features\ticket\presentation\cubit\ticket_state.dart:17:14 - non_type_as_type_argument
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\view\tickets_screen.dart:215:39 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\view\tickets_screen.dart:234:21 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\view\tickets_screen.dart:235:21 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\features\ticket\presentation\view\tickets_screen.dart:238:21 - prefer_const_literals_to_create_immutables
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\view\tickets_screen.dart:238:22 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\view\tickets_screen.dart:238:41 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\view\tickets_screen.dart:238:60 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\features\ticket\presentation\view\tickets_screen.dart:239:20 - prefer_const_literals_to_create_immutables
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\view\tickets_screen.dart:368:11 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\view\tickets_screen.dart:387:34 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\view\tickets_screen.dart:425:12 - prefer_const_constructors
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\ticket\presentation\view\tickets_screen.dart:538:36 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\ticket\presentation\view\tickets_screen.dart:569:49 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\ticket\presentation\view\tickets_screen.dart:580:49 - deprecated_member_use
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\delete_ticket_dialog.dart:24:22 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\delete_ticket_dialog.dart:26:21 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\features\ticket\presentation\widgets\delete_ticket_dialog.dart:29:21 - prefer_const_literals_to_create_immutables
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\delete_ticket_dialog.dart:29:22 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\delete_ticket_dialog.dart:29:41 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\delete_ticket_dialog.dart:29:60 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\features\ticket\presentation\widgets\delete_ticket_dialog.dart:30:20 - prefer_const_literals_to_create_immutables
+   info - The private field _selectedFiles could be 'final' - lib\features\ticket\presentation\widgets\edit_ticket_dialog.dart:58:14 - prefer_final_fields
+  error - The property 'name' can't be unconditionally accessed because the receiver can be 'null' - lib\features\ticket\presentation\widgets\edit_ticket_dialog.dart:233:42 - unchecked_use_of_nullable_value
+  error - The property 'email' can't be unconditionally accessed because the receiver can be 'null' - lib\features\ticket\presentation\widgets\edit_ticket_dialog.dart:233:53 - unchecked_use_of_nullable_value
+  error - The property 'name' can't be unconditionally accessed because the receiver can be 'null' - lib\features\ticket\presentation\widgets\edit_ticket_dialog.dart:263:52 - unchecked_use_of_nullable_value
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\ticket\presentation\widgets\stat_card.dart:32:31 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\ticket\presentation\widgets\stat_card.dart:37:33 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\ticket\presentation\widgets\stat_card.dart:64:39 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\ticket\presentation\widgets\stat_card.dart:68:43 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\ticket\presentation\widgets\stat_card.dart:77:39 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\ticket\presentation\widgets\stat_card.dart:88:35 - deprecated_member_use
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\ticket_badges.dart:86:11 - prefer_const_constructors
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\ticket\presentation\widgets\ticket_card.dart:42:40 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\ticket\presentation\widgets\ticket_card.dart:47:33 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\ticket\presentation\widgets\ticket_card.dart:201:55 - deprecated_member_use
+  error - The property 'id' can't be unconditionally accessed because the receiver can be 'null' - lib\features\ticket\presentation\widgets\ticket_details_dialog.dart:83:24 - unchecked_use_of_nullable_value
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\ticket_details_dialog.dart:103:25 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\features\ticket\presentation\widgets\ticket_details_dialog.dart:106:25 - prefer_const_literals_to_create_immutables
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\ticket_details_dialog.dart:107:19 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\ticket_details_dialog.dart:108:19 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\ticket_details_dialog.dart:109:19 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\features\ticket\presentation\widgets\ticket_details_dialog.dart:111:24 - prefer_const_literals_to_create_immutables
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\ticket_details_dialog.dart:567:24 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\ticket_details_dialog.dart:656:15 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\ticket_details_dialog.dart:659:24 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\ticket_details_dialog.dart:661:31 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\ticket_details_dialog.dart:664:15 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\ticket_details_dialog.dart:669:21 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\ticket_details_dialog.dart:690:23 - prefer_const_constructors
+  error - Target of URI doesn't exist: 'package:mup_app/features/auth/cubit/auth_cubit.dart' - lib\main.dart:5:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: 'package:mup_app/features/department/cubit/department_cubit.dart' - lib\main.dart:6:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: 'package:mup_app/features/employee/cubit/employee_cubit.dart' - lib\main.dart:7:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: 'package:mup_app/features/ticket/cubit/ticket_cubit.dart' - lib\main.dart:8:8 - uri_does_not_exist
+  error - The name 'AuthCubit' isn't a type, so it can't be used as a type argument - lib\main.dart:26:22 - non_type_as_type_argument
+  error - The name 'AuthCubit' isn't a type, so it can't be used as a type argument - lib\main.dart:26:54 - non_type_as_type_argument
+  error - The name 'TicketCubit' isn't a type, so it can't be used as a type argument - lib\main.dart:27:22 - non_type_as_type_argument
+  error - The name 'TicketCubit' isn't a type, so it can't be used as a type argument - lib\main.dart:27:56 - non_type_as_type_argument
+  error - The name 'DepartmentCubit' isn't a type, so it can't be used as a type argument - lib\main.dart:28:22 - non_type_as_type_argument
+  error - The name 'DepartmentCubit' isn't a type, so it can't be used as a type argument - lib\main.dart:28:60 - non_type_as_type_argument
+  error - The name 'EmployeeCubit' isn't a type, so it can't be used as a type argument - lib\main.dart:29:22 - non_type_as_type_argument
+  error - The name 'EmployeeCubit' isn't a type, so it can't be used as a type argument - lib\main.dart:29:58 - non_type_as_type_argument
+

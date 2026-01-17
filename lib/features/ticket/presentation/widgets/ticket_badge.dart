@@ -49,21 +49,21 @@ class TicketBadges {
   // ==================== STATUS BADGES ====================
   
   /// Blue "Open" status badge
-  static Widget open() => StatusBadge(
+  static Widget open() => const StatusBadge(
         text: 'Open',
         color: AppColors.statusOpen,
         textColor: AppColors.textPrimary,
       );
 
   /// Yellow "In Progress" status badge
-  static Widget inProgress() => StatusBadge(
+  static Widget inProgress() => const StatusBadge(
         text: 'In Progress',
         color: AppColors.statusInProgress,
         textColor: AppColors.textPrimary,
       );
 
   /// Green "Closed" status badge
-  static Widget closed() => StatusBadge(
+  static Widget closed() => const StatusBadge(
         text: 'Closed',
         color: AppColors.statusClosed,
         textColor: AppColors.textPrimary,
@@ -72,21 +72,21 @@ class TicketBadges {
   // ==================== PRIORITY BADGES ====================
   
   /// Red "High" priority badge
-  static Widget high() => StatusBadge(
+  static Widget high() => const StatusBadge(
         text: 'High',
         color: AppColors.error,
         textColor: AppColors.textPrimary,
       );
 
   /// Lime green "Medium" priority badge
-  static Widget medium() => StatusBadge(
+  static Widget medium() => const StatusBadge(
         text: 'Medium',
         color: AppColors.priorityMedium,
         textColor: AppColors.textPrimary,
       );
 
   /// Gray "Low" priority badge
-  static Widget low() => StatusBadge(
+  static Widget low() => const StatusBadge(
         text: 'Low',
         color: AppColors.textSecondary,
         textColor: AppColors.textPrimary,
@@ -95,14 +95,14 @@ class TicketBadges {
   // ==================== CATEGORY BADGES ====================
   
   /// Blue "Technical" category badge
-  static Widget technical() => StatusBadge(
+  static Widget technical() => const StatusBadge(
         text: 'Technical',
         color: AppColors.categoryTechnical,
         textColor: AppColors.textPrimary,
       );
 
   /// Gray "Support" category badge
-  static Widget support() => StatusBadge(
+  static Widget support() => const StatusBadge(
         text: 'Support',
         color: AppColors.textSecondary,
         textColor: AppColors.textPrimary,

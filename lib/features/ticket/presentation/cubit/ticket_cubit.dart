@@ -1,10 +1,9 @@
 import 'dart:io';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import '../domain/usecases/get_tickets_usecase.dart';
-import '../domain/usecases/manage_ticket_usecase.dart';
-import '../domain/usecases/misc_ticket_usecase.dart';
-import '../../notifications/domain/usecases/send_manual_notification_usecase.dart';
+import '../../domain/usecases/get_tickets_usecase.dart';
+import '../../domain/usecases/manage_ticket_usecase.dart';
+import '../../domain/usecases/misc_ticket_usecase.dart';
 import 'ticket_state.dart';
 export 'ticket_state.dart';
 
@@ -16,7 +15,6 @@ class TicketCubit extends Cubit<TicketState> {
   final DeleteTicketUseCase deleteTicketUseCase;
   final AddCommentUseCase addCommentUseCase;
   final DownloadAttachmentUseCase downloadAttachmentUseCase;
-  final SendManualNotificationUseCase sendManualNotificationUseCase;
 
   TicketCubit(
     this.getTicketsUseCase,
@@ -25,7 +23,6 @@ class TicketCubit extends Cubit<TicketState> {
     this.deleteTicketUseCase,
     this.addCommentUseCase,
     this.downloadAttachmentUseCase,
-    this.sendManualNotificationUseCase,
   ) : super(TicketInitial());
 
   Future<void> loadTickets({String filterType = 'All'}) async {
@@ -60,21 +57,6 @@ class TicketCubit extends Cubit<TicketState> {
     );
     result.fold((failure) => emit(TicketError(failure.message)), (_) async {
       emit(const TicketOperationSuccess("Ticket created successfully"));
-
-      // Manual Workaround: Trigger notification if assigned to someone
-      if (ticketData.containsKey('assigned_to') &&
-          ticketData['assigned_to'] != null) {
-        await sendManualNotificationUseCase(
-          type: 'ticket_assigned',
-          title: 'New Ticket Assignment',
-          message: 'You have been assigned to: ${ticketData['title']}',
-          userIds: [ticketData['assigned_to'] as int],
-          data: {
-            'ticketId': 'new',
-          }, // We don't have the ID yet from this usecase response, but we can send 'new'
-        );
-      }
-
       await loadTickets();
     });
   }
@@ -93,20 +75,6 @@ class TicketCubit extends Cubit<TicketState> {
     );
     result.fold((failure) => emit(TicketError(failure.message)), (_) async {
       emit(const TicketOperationSuccess("Ticket updated successfully"));
-
-      // Manual Workaround: Trigger notification if assignment changed or status changed
-      if (updateData.containsKey('assigned_to') &&
-          updateData['assigned_to'] != null) {
-        await sendManualNotificationUseCase(
-          type: 'ticket_assigned',
-          title: 'Ticket Reassigned',
-          message:
-              'You have been assigned to: ${updateData['title'] ?? 'a ticket'}',
-          userIds: [updateData['assigned_to'] as int],
-          data: {'ticketId': id.toString()},
-        );
-      }
-
       await loadTickets();
     });
   }

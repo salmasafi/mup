@@ -6,7 +6,7 @@ import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/custom_textfield.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../home/presentation/views/home_screen.dart';
-import '../../cubit/auth_cubit.dart';
+import '../cubit/auth_cubit.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -173,7 +173,10 @@ class _LoginScreenState extends State<LoginScreen> {
             offset: Offset(0, 10),
           ),
         ],
-        border: Border.all(color: AppColors.primary.withValues(alpha: 0.2), width: 1),
+        border: Border.all(
+          color: AppColors.primary.withValues(alpha: 0.2),
+          width: 1,
+        ),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -227,9 +230,9 @@ class _LoginScreenState extends State<LoginScreen> {
                   ],
                 ),
               ),
-              
+
               SizedBox(height: Sizes.paddingSmall),
-              
+
               // Subtitle
               Text(
                 'Please sign in to your account',

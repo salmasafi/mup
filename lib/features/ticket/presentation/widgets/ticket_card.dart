@@ -54,41 +54,36 @@ class TicketCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Header: ID + Badges + Actions
-          Row(
+          Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      id,
-                      style: TextStyle(
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors
-                            .primaryLight, // Changed from primary (dark) to primaryLight (bright)
-                        letterSpacing: 0.5,
-                      ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    id,
+                    style: TextStyle(
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors
+                          .primaryLight, // Changed from primary (dark) to primaryLight (bright)
+                      letterSpacing: 0.5,
                     ),
-                    SizedBox(height: 6.h),
-                    SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: Row(
-                        children: [
-                          _buildMiniBadge(status),
-                          SizedBox(width: 6.w),
-                          _buildMiniBadge(priority),
-                          SizedBox(width: 6.w),
-                          _buildMiniBadge(category),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+                  ),
+                  //Spacer(),
+                  _buildActionRow(),
+                ],
               ),
               SizedBox(width: 8.w),
-              _buildActionRow(),
+              Row(
+                children: [
+                  _buildMiniBadge(status),
+                  SizedBox(width: 6.w),
+                  _buildMiniBadge(priority),
+                  SizedBox(width: 6.w),
+                  _buildMiniBadge(category),
+                ],
+              ),
             ],
           ),
 

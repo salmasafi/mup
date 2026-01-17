@@ -2,8 +2,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:injectable/injectable.dart';
 import '../../../../../core/services/api_service.dart';
-import '../domain/repositories/auth_repository.dart';
-import '../domain/usecases/login_usecase.dart'; // for LoginResponse
+import '../../domain/repositories/auth_repository.dart';
+import '../../domain/usecases/login_usecase.dart'; // for LoginResponse
 
 part 'auth_state.dart';
 

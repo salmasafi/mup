@@ -15,14 +15,6 @@ abstract class NotificationsRemoteDataSource {
   Future<void> markAsRead(String notificationId);
 
   Future<void> markAllAsRead();
-
-  Future<void> sendNotification({
-    required String type,
-    required String title,
-    required String message,
-    required List<int> userIds,
-    Map<String, dynamic>? data,
-  });
 }
 
 @LazySingleton(as: NotificationsRemoteDataSource)
@@ -91,34 +83,6 @@ class NotificationsRemoteDataSourceImpl
       final response = await client.put(ApiEndpoints.notificationsReadAll);
       if (response.statusCode != 200) {
         throw ServerFailure('Failed to mark all notifications as read');
-      }
-    } catch (e) {
-      throw ServerFailure(e.toString());
-    }
-  }
-
-  @override
-  Future<void> sendNotification({
-    required String type,
-    required String title,
-    required String message,
-    required List<int> userIds,
-    Map<String, dynamic>? data,
-  }) async {
-    try {
-      final response = await client.post(
-        ApiEndpoints.notifications,
-        data: {
-          'type': type,
-          'title': title,
-          'message': message,
-          'userIds': userIds,
-          if (data != null) 'data': data,
-        },
-      );
-
-      if (response.statusCode != 201 && response.statusCode != 200) {
-        throw ServerFailure('Failed to send manual notification');
       }
     } catch (e) {
       throw ServerFailure(e.toString());

@@ -6,12 +6,11 @@ import 'package:go_router/go_router.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../../../../core/constants/colors.dart';
 import '../../../../core/constants/sizes.dart';
-import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/services/api_service.dart';
 
 import '../../../../core/widgets/custom_search_bar.dart';
 import '../../../notifications/presentation/cubit/notifications_state.dart';
-import '../../cubit/ticket_cubit.dart';
+import '../cubit/ticket_cubit.dart';
 import '../../domain/entities/ticket_entity.dart';
 import '../../../notifications/presentation/cubit/notifications_cubit.dart';
 // import '../../model/ticket_model.dart'; // Removed as we use Entity
@@ -34,7 +33,7 @@ class TicketsScreen extends StatefulWidget {
 
 class _TicketsScreenState extends State<TicketsScreen> {
   final TextEditingController _searchController = TextEditingController();
-  String _selectedTicketType = 'My';
+  String _selectedTicketType = 'All';
   String _selectedStatus = 'All';
   String _selectedPriority = 'All';
   String _selectedCategory = 'All';
@@ -44,7 +43,7 @@ class _TicketsScreenState extends State<TicketsScreen> {
     super.initState();
     // Initialize or fetch tickets
     context.read<TicketCubit>().loadTickets();
-    
+
     // Initialize notifications if not already done
     _initializeNotificationsIfNeeded();
   }
@@ -53,21 +52,20 @@ class _TicketsScreenState extends State<TicketsScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final userId = ApiService.currentUserId;
       final appId = ApiService.currentAppId;
-      
+
       log('Initializing notifications - UserId: $userId, AppId: $appId');
-      
+
       if (userId != null && appId != null) {
         final notificationsCubit = context.read<NotificationsCubit>();
-        
+
         // Only initialize if not already loaded or loading
         if (notificationsCubit.state is NotificationsInitial) {
           log('Starting notifications initialization...');
-          notificationsCubit.initialize(
-            userId: userId,
-            appId: appId,
-          );
+          notificationsCubit.initialize(userId: userId, appId: appId);
         } else {
-          log('Notifications already initialized, state: ${notificationsCubit.state.runtimeType}');
+          log(
+            'Notifications already initialized, state: ${notificationsCubit.state.runtimeType}',
+          );
         }
       } else {
         log('Cannot initialize notifications - missing userId or appId');
@@ -107,7 +105,8 @@ class _TicketsScreenState extends State<TicketsScreen> {
               (ticket.status == 'In_Progress' ||
                   ticket.status == 'In Progress')) ||
           (_selectedStatus == 'Clos' && ticket.status == 'Closed') ||
-          (_selectedStatus == ticket.status); // Direct match for exact status values
+          (_selectedStatus ==
+              ticket.status); // Direct match for exact status values
 
       final matchesPriority =
           _selectedPriority == 'All' || ticket.priority == _selectedPriority;
@@ -118,12 +117,9 @@ class _TicketsScreenState extends State<TicketsScreen> {
           (_selectedCategory == 'Supp' && ticket.category == 'Support');
 
       // 'My' vs 'All'
-      // Assuming 'My' means assignedTo == current user or createdBy == current user?
-      // For now, let's assume API handles permissions, or we filter by user ID if available.
-      // If we don't have user ID handy here easily without auth state, we might skip this or implement later.
-      // But preserving basic logic:
       final matchesType =
-          _selectedTicketType == 'All' || true; // Placeholder logic
+          _selectedTicketType == 'All' ||
+          (ticket.assignedTo?.id == ApiService.currentUserId);
 
       return matchesSearch &&
           matchesStatus &&
@@ -145,20 +141,18 @@ class _TicketsScreenState extends State<TicketsScreen> {
       itemBuilder: (context, index) {
         final ticket = filteredTickets[index];
         return TicketCard(
-          id: '#${ticket.id}',
-          title: ticket.title,
-          status: _getStatusBadge(ticket.status),
-          priority: _getPriorityBadge(ticket.priority),
-          category: _getCategoryBadge(
-            ticket.category ?? 'Technical',
-          ),
-          createdBy: ticket.createdBy.name,
-          assignedTo: ticket.assignedTo?.name ?? 'Unassigned',
-          date: _formatDate(ticket.createdAt),
-          onView: () => _showTicketDetails(ticket),
-          onEdit: () => _editTicket(ticket),
-          onDelete: () => _deleteTicket(ticket),
-        )
+              id: '#${ticket.id}',
+              title: ticket.title,
+              status: _getStatusBadge(ticket.status),
+              priority: _getPriorityBadge(ticket.priority),
+              category: _getCategoryBadge(ticket.category ?? 'Technical'),
+              createdBy: ticket.createdBy.name,
+              assignedTo: ticket.assignedTo?.name ?? 'Unassigned',
+              date: _formatDate(ticket.createdAt),
+              onView: () => _showTicketDetails(ticket),
+              onEdit: () => _editTicket(ticket),
+              onDelete: () => _deleteTicket(ticket),
+            )
             .animate(delay: (50 * index).ms)
             .fadeIn(duration: 300.ms)
             .slideY(begin: 0.1, duration: 300.ms);
@@ -495,7 +489,7 @@ class _TicketsScreenState extends State<TicketsScreen> {
       padding: EdgeInsets.symmetric(horizontal: Sizes.paddingSmall),
       child: Row(
         children: [
-          _buildFilterGroup('Type', ['My', 'All'], _selectedTicketType, (val) {
+          _buildFilterGroup('Type', ['All', 'My'], _selectedTicketType, (val) {
             if (val != null) _onTicketTypeChanged(val);
           }),
           _buildVerticalDivider(),

@@ -1,0 +1,119 @@
+﻿Analyzing mup...                                                
+
+   info - The imported package 'http' isn't a dependency of the importing package - lib\core\services\api_service.dart:3:8 - depend_on_referenced_packages
+   info - Use 'const' with the constructor to improve performance - lib\core\theme\app_theme.dart:22:18 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\core\theme\app_theme.dart:26:16 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\core\theme\app_theme.dart:27:22 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\core\theme\app_theme.dart:32:19 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\core\theme\app_theme.dart:36:19 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\core\theme\app_theme.dart:40:20 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\core\theme\app_theme.dart:44:18 - prefer_const_constructors
+   info - The type parameter name 'Type' matches a visible type name - lib\core\usecase\usecase.dart:4:24 - avoid_types_as_parameter_names
+   info - Use 'const' with the constructor to improve performance - lib\core\widgets\custom_button.dart:33:21 - prefer_const_constructors
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\core\widgets\custom_search_bar.dart:26:40 - deprecated_member_use
+   info - Use 'const' with the constructor to improve performance - lib\features\auth\data\datasources\auth_remote_data_source.dart:34:17 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\auth\presentation\views\login_screen.dart:62:19 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\auth\presentation\views\login_screen.dart:63:19 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\features\auth\presentation\views\login_screen.dart:66:19 - prefer_const_literals_to_create_immutables
+   info - Use 'const' with the constructor to improve performance - lib\features\auth\presentation\views\login_screen.dart:67:13 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\auth\presentation\views\login_screen.dart:68:13 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\auth\presentation\views\login_screen.dart:69:13 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\features\auth\presentation\views\login_screen.dart:71:18 - prefer_const_literals_to_create_immutables
+   info - Use 'const' with the constructor to improve performance - lib\features\auth\presentation\views\login_screen.dart:99:13 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\auth\presentation\views\login_screen.dart:100:13 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\auth\presentation\views\login_screen.dart:160:16 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\auth\presentation\views\login_screen.dart:167:21 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\auth\presentation\views\login_screen.dart:173:21 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\auth\presentation\views\login_screen.dart:224:31 - prefer_const_constructors
+   info - Use 'whereType' to select elements of a given type - lib\features\department\data\datasources\department_remote_data_source.dart:37:40 - prefer_iterable_wheretype
+   info - Use 'const' with the constructor to improve performance - lib\features\department\data\datasources\department_remote_data_source.dart:41:21 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\department\data\datasources\department_remote_data_source.dart:47:17 - prefer_const_constructors
+   info - Use 'whereType' to select elements of a given type - lib\features\employee\data\datasources\employee_remote_data_source.dart:39:40 - prefer_iterable_wheretype
+   info - Use 'const' with the constructor to improve performance - lib\features\employee\data\datasources\employee_remote_data_source.dart:43:21 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\employee\data\datasources\employee_remote_data_source.dart:49:17 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\home\presentation\views\home_screen.dart:53:26 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\home\presentation\views\home_screen.dart:120:21 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\home\presentation\views\home_screen.dart:121:21 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\features\home\presentation\views\home_screen.dart:124:21 - prefer_const_literals_to_create_immutables
+   info - Use 'const' with the constructor to improve performance - lib\features\home\presentation\views\home_screen.dart:126:15 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\home\presentation\views\home_screen.dart:127:15 - prefer_const_constructors
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\home\presentation\views\home_screen.dart:408:40 - deprecated_member_use
+   info - Use 'const' with the constructor to improve performance - lib\features\notifications\data\datasources\notifications_remote_data_source.dart:45:15 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\notifications\data\datasources\notifications_remote_data_source.dart:59:15 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\notifications\data\datasources\notifications_remote_data_source.dart:73:15 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\notifications\data\datasources\notifications_remote_data_source.dart:85:15 - prefer_const_constructors
+   info - The prefix 'IO' isn't a lower_case_with_underscores identifier - lib\features\notifications\data\datasources\notifications_websocket_data_source.dart:4:60 - library_prefixes
+   info - The private field _currentNotifications could be 'final' - lib\features\notifications\presentation\cubit\notifications_cubit.dart:26:28 - prefer_final_fields
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\features\notifications\presentation\cubit\notifications_cubit.dart:270:13 - prefer_const_literals_to_create_immutables
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\notifications\presentation\widgets\notification_item.dart:29:34 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\notifications\presentation\widgets\notification_item.dart:40:36 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\notifications\presentation\widgets\notification_item.dart:64:61 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\notifications\presentation\widgets\notification_item.dart:101:58 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\notifications\presentation\widgets\notification_item.dart:150:22 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\notifications\presentation\widgets\notification_item.dart:152:41 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\notifications\presentation\widgets\notifications_page.dart:103:47 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\notifications\presentation\widgets\notifications_page.dart:181:40 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\notifications\presentation\widgets\notifications_page.dart:186:33 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\notifications\presentation\widgets\notifications_page.dart:257:37 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\notifications\presentation\widgets\notifications_page.dart:299:63 - deprecated_member_use
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\data\datasources\ticket_remote_data_source.dart:52:15 - prefer_const_constructors
+   info - Statements in an if should be enclosed in a block - lib\features\ticket\data\datasources\ticket_remote_data_source.dart:72:13 - curly_braces_in_flow_control_structures
+   info - Don't invoke 'print' in production code - lib\features\ticket\data\datasources\ticket_remote_data_source.dart:88:11 - avoid_print
+   info - Statements in an if should be enclosed in a block - lib\features\ticket\data\datasources\ticket_remote_data_source.dart:110:13 - curly_braces_in_flow_control_structures
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\data\datasources\ticket_remote_data_source.dart:186:31 - prefer_const_constructors
+warning - Unused import: '../../../../core/widgets/custom_button.dart' - lib\features\ticket\presentation\view\tickets_screen.dart:9:8 - unused_import
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\view\tickets_screen.dart:218:39 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\view\tickets_screen.dart:237:21 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\view\tickets_screen.dart:238:21 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\features\ticket\presentation\view\tickets_screen.dart:241:21 - prefer_const_literals_to_create_immutables
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\view\tickets_screen.dart:241:22 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\view\tickets_screen.dart:241:41 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\view\tickets_screen.dart:241:60 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\features\ticket\presentation\view\tickets_screen.dart:242:20 - prefer_const_literals_to_create_immutables
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\view\tickets_screen.dart:371:11 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\view\tickets_screen.dart:390:34 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\view\tickets_screen.dart:428:12 - prefer_const_constructors
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\ticket\presentation\view\tickets_screen.dart:541:36 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\ticket\presentation\view\tickets_screen.dart:572:49 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\ticket\presentation\view\tickets_screen.dart:583:49 - deprecated_member_use
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\delete_ticket_dialog.dart:24:22 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\delete_ticket_dialog.dart:26:21 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\features\ticket\presentation\widgets\delete_ticket_dialog.dart:29:21 - prefer_const_literals_to_create_immutables
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\delete_ticket_dialog.dart:29:22 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\delete_ticket_dialog.dart:29:41 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\delete_ticket_dialog.dart:29:60 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\features\ticket\presentation\widgets\delete_ticket_dialog.dart:30:20 - prefer_const_literals_to_create_immutables
+   info - The private field _selectedFiles could be 'final' - lib\features\ticket\presentation\widgets\edit_ticket_dialog.dart:58:14 - prefer_final_fields
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\ticket\presentation\widgets\stat_card.dart:32:31 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\ticket\presentation\widgets\stat_card.dart:37:33 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\ticket\presentation\widgets\stat_card.dart:64:39 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\ticket\presentation\widgets\stat_card.dart:68:43 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\ticket\presentation\widgets\stat_card.dart:77:39 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\ticket\presentation\widgets\stat_card.dart:88:35 - deprecated_member_use
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\ticket_badge.dart:52:27 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\ticket_badge.dart:59:33 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\ticket_badge.dart:66:29 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\ticket_badge.dart:75:27 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\ticket_badge.dart:82:29 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\ticket_badge.dart:89:26 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\ticket_badge.dart:98:32 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\ticket_badge.dart:105:30 - prefer_const_constructors
+warning - Unused import: '../../../../core/constants/sizes.dart' - lib\features\ticket\presentation\widgets\ticket_badges.dart:4:8 - unused_import
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\ticket_badges.dart:94:11 - prefer_const_constructors
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\ticket\presentation\widgets\ticket_card.dart:42:40 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\ticket\presentation\widgets\ticket_card.dart:47:33 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\ticket\presentation\widgets\ticket_card.dart:201:55 - deprecated_member_use
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\ticket_details_dialog.dart:103:25 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\features\ticket\presentation\widgets\ticket_details_dialog.dart:106:25 - prefer_const_literals_to_create_immutables
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\ticket_details_dialog.dart:107:19 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\ticket_details_dialog.dart:108:19 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\ticket_details_dialog.dart:109:19 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\features\ticket\presentation\widgets\ticket_details_dialog.dart:111:24 - prefer_const_literals_to_create_immutables
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\ticket_details_dialog.dart:567:24 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\ticket_details_dialog.dart:656:15 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\ticket_details_dialog.dart:659:24 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\ticket_details_dialog.dart:661:31 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\ticket_details_dialog.dart:664:15 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\ticket_details_dialog.dart:669:21 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\features\ticket\presentation\widgets\ticket_details_dialog.dart:690:23 - prefer_const_constructors
+

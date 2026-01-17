@@ -10,20 +10,20 @@ import 'api_service.dart';
 class DownloadService {
   static final Dio _dio = Dio();
 
-  /// تحميل ملف من URL
+  /// Downloads a file from a URL
   static Future<String?> downloadFile({
     required String url,
     required String fileName,
     Function(int, int)? onProgress,
   }) async {
     try {
-      // 1. طلب الأذونات
+      // 1. Request permissions
       final hasPermission = await _requestPermission();
       if (!hasPermission) {
         throw Exception('Storage permission denied');
       }
 
-      // 2. الحصول على مسار التحميل
+      // 2. Get download path
       final savePath = await _getSavePath(fileName);
       if (savePath == null) {
         throw Exception('Could not get download path');
@@ -32,7 +32,7 @@ class DownloadService {
       log('Downloading file to: $savePath');
       log('From URL: $url');
 
-      // 3. تحميل الملف
+      // 3. Download the file
       await _dio.download(
         url,
         savePath,
@@ -66,10 +66,10 @@ class DownloadService {
     }
   }
 
-  /// طلب أذونات التخزين
+  /// Request storage permissions
   static Future<bool> _requestPermission() async {
     if (Platform.isAndroid) {
-      // الحصول على إصدار Android الفعلي
+      // Get actual Android version
       final androidInfo = await DeviceInfoPlugin().androidInfo;
       final sdkInt = androidInfo.version.sdkInt;
 
@@ -77,29 +77,29 @@ class DownloadService {
 
       // Android 13+ (API 33+)
       if (sdkInt >= 33) {
-        // لا يحتاج أذونات للتحميل في Downloads
+        // No permissions needed for downloads folder
         return true;
       } else if (sdkInt >= 30) {
         // Android 11-12 (API 30-32)
         final status = await Permission.storage.request();
         if (status.isDenied) {
-          // إذا تم الرفض، حاول طلب إدارة الملفات
+          // If denied, try to request manage external storage
           final manageStatus = await Permission.manageExternalStorage.request();
           return manageStatus.isGranted;
         }
         return status.isGranted;
       } else {
-        // Android 10 وما دون (API 29-)
+        // Android 10 and below (API 29-)
         final status = await Permission.storage.request();
         return status.isGranted;
       }
     }
-    
-    // iOS أو منصات أخرى (لن نستخدمها حالياً)
+
+    // iOS or other platforms
     return true;
   }
 
-  /// الحصول على مسار الحفظ
+  /// Get save path
   static Future<String?> _getSavePath(String fileName) async {
     try {
       if (Platform.isAndroid) {
@@ -108,17 +108,17 @@ class DownloadService {
 
         Directory? directory;
 
-        // محاولة الوصول لمجلد Download الرئيسي
+        // Try to access main Download folder
         final downloadDir = Directory('/storage/emulated/0/Download');
-        
+
         if (await downloadDir.exists() && sdkInt < 30) {
-          // Android 10 وما دون - يمكن الوصول المباشر
+          // Android 10 and below - direct access allowed
           directory = downloadDir;
         } else {
-          // Android 11+ أو إذا فشل الوصول المباشر
+          // Android 11+ or if direct access fails
           final externalDir = await getExternalStorageDirectory();
           if (externalDir != null) {
-            // إنشاء مجلد Downloads داخل مجلد التطبيق
+            // Create Downloads folder inside app folder
             final appDownloadPath = Directory('${externalDir.path}/Downloads');
             if (!await appDownloadPath.exists()) {
               await appDownloadPath.create(recursive: true);
@@ -128,7 +128,7 @@ class DownloadService {
         }
 
         if (directory != null) {
-          // التأكد من عدم وجود ملف بنفس الاسم
+          // Ensure file with same name doesn't exist
           String finalPath = '${directory.path}/$fileName';
           File file = File(finalPath);
 
@@ -137,8 +137,9 @@ class DownloadService {
             final nameParts = fileName.split('.');
             if (nameParts.length > 1) {
               final extension = nameParts.last;
-              final nameWithoutExt =
-                  nameParts.sublist(0, nameParts.length - 1).join('.');
+              final nameWithoutExt = nameParts
+                  .sublist(0, nameParts.length - 1)
+                  .join('.');
               finalPath =
                   '${directory.path}/$nameWithoutExt($counter).$extension';
             } else {
@@ -158,7 +159,7 @@ class DownloadService {
     return null;
   }
 
-  /// الحصول على التوكن من ApiService
+  /// Get token from ApiService
   static Future<String?> _getToken() async {
     try {
       final token = ApiService.userToken;
@@ -174,13 +175,13 @@ class DownloadService {
     }
   }
 
-  /// فتح الملف بعد التحميل
+  /// Open file after download
   static Future<void> openFile(String filePath) async {
     try {
       log('Attempting to open file: $filePath');
       final result = await OpenFile.open(filePath);
       log('Open file result: ${result.message}');
-      
+
       if (result.type != ResultType.done) {
         log('Failed to open file: ${result.type}');
       }

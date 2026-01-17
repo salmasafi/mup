@@ -11,10 +11,10 @@ import '../../../../core/constants/colors.dart';
 import '../../../../core/constants/sizes.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/custom_dropdown.dart';
-import '../../../department/cubit/department_cubit.dart';
+import '../../../department/presentation/cubit/department_cubit.dart';
 
-import '../../../employee/cubit/employee_cubit.dart';
-import '../../cubit/ticket_cubit.dart';
+import '../../../employee/presentation/cubit/employee_cubit.dart';
+import '../cubit/ticket_cubit.dart';
 import '../../domain/entities/ticket_entity.dart';
 
 class EditTicketDialog extends StatefulWidget {
@@ -30,12 +30,12 @@ class _EditTicketDialogState extends State<EditTicketDialog> {
   late TextEditingController _titleController;
   late TextEditingController _descriptionController;
 
-  // القوائم
+  // Lists
   final List<String> _statusItems = ['Open', 'In Progress', 'Closed'];
   final List<String> _priorityItems = ['High', 'Medium', 'Low'];
   final List<String> _categoryItems = ['Technical', 'Support', 'Other'];
 
-  // قوائم ديناميكية
+  // Dynamic lists
   List<String> _assigneeItems = [];
   List<String> _departmentItems = [];
 
@@ -46,15 +46,15 @@ class _EditTicketDialogState extends State<EditTicketDialog> {
   late String _selectedPriority;
   late String _selectedCategory;
 
-  // متغيرات التعيين
-  bool _isEmployeeSelected = true; // الافتراضي للموظف حسب طلبك
+  // Assignment variables
+  bool _isEmployeeSelected = true; // Default to employee
   String? _selectedAssignee;
   String? _selectedDepartment;
 
   bool _isLoadingEmployees = true;
   bool _isLoadingDepartments = true;
 
-  // للمرفقات
+  // Attachment variables
   List<File> _selectedFiles = [];
 
   bool get isEditing => widget.ticket != null;
@@ -63,32 +63,32 @@ class _EditTicketDialogState extends State<EditTicketDialog> {
   void initState() {
     super.initState();
 
-    // 1. تهيئة النصوص
+    // 1. Initialize text controllers
     _titleController = TextEditingController(text: widget.ticket?.title ?? '');
     _descriptionController = TextEditingController(
       text: widget.ticket?.description ?? '',
     );
 
-    // 2. تهيئة الحالة (مع معالجة اختلاف التسميات)
+    // 2. Initialize status (handling naming variations)
     String incomingStatus = widget.ticket?.status ?? 'Open';
     if (incomingStatus == 'In_Progress') incomingStatus = 'In Progress';
     _selectedStatus = _statusItems.contains(incomingStatus)
         ? incomingStatus
         : 'Open';
 
-    // 3. تهيئة الأولوية
+    // 3. Initialize priority
     _selectedPriority = widget.ticket?.priority ?? 'Medium';
     if (!_priorityItems.contains(_selectedPriority)) {
       _selectedPriority = 'Medium';
     }
 
-    // 4. تهيئة التصنيف
+    // 4. Initialize category
     _selectedCategory = widget.ticket?.category ?? 'Technical';
     if (!_categoryItems.contains(_selectedCategory)) {
       _selectedCategory = 'Technical';
     }
 
-    // 5. تهيئة الموظف أو القسم بناءً على التيكت الحالي
+    // 5. Initialize employee or department based on current ticket
     int? incomingAssigneeId = widget.ticket?.assignedTo?.id;
     String incomingAssigneeName = widget.ticket?.assignedTo?.name ?? '';
     String incomingAssigneeEmail = widget.ticket?.assignedTo?.email ?? '';
@@ -103,10 +103,10 @@ class _EditTicketDialogState extends State<EditTicketDialog> {
       _selectedDepartment = incomingDepartmentName;
       _isEmployeeSelected = false;
     } else {
-      _isEmployeeSelected = true; // افتراضي: موظف
+      _isEmployeeSelected = true; // Default to employee
     }
 
-    // تحميل البيانات قبل عرض الديالوج (سيتم التحميل في initState)
+    // Load data (will be called in initState)
     context.read<EmployeeCubit>().loadEmployees();
     context.read<DepartmentCubit>().loadDepartments();
   }
@@ -133,22 +133,22 @@ class _EditTicketDialogState extends State<EditTicketDialog> {
     // Enhanced validation
     final title = _titleController.text.trim();
     final description = _descriptionController.text.trim();
-    
+
     if (title.isEmpty) {
       _showErrorSnackBar('Please enter a ticket title');
       return;
     }
-    
+
     if (description.isEmpty) {
       _showErrorSnackBar('Please enter a ticket description');
       return;
     }
-    
+
     if (title.length < 3) {
       _showErrorSnackBar('Title must be at least 3 characters long');
       return;
     }
-    
+
     if (description.length < 10) {
       _showErrorSnackBar('Description must be at least 10 characters long');
       return;
@@ -188,9 +188,7 @@ class _EditTicketDialogState extends State<EditTicketDialog> {
       barrierDismissible: false,
       builder: (context) => const Dialog(
         backgroundColor: Colors.transparent,
-        child: Center(
-          child: CircularProgressIndicator(color: Colors.white),
-        ),
+        child: Center(child: CircularProgressIndicator(color: Colors.white)),
       ),
     );
 
@@ -238,10 +236,10 @@ class _EditTicketDialogState extends State<EditTicketDialog> {
                   for (var e in state.employees) '${e.name} (${e.email})': e.id,
                 };
                 _isLoadingEmployees = false;
-                // تهيئة المختار إذا كان موجوداً (خاصة في التعديل)
+                // Initialize selection if it exists (especially in Edit)
                 if (_selectedAssignee != null &&
                     _assigneeItems.contains(_selectedAssignee)) {
-                  // جيد، يحتفظ بالقيمة الموجودة
+                  // Keep existing value
                 } else {
                   _selectedAssignee = 'Unassigned';
                 }
@@ -267,10 +265,10 @@ class _EditTicketDialogState extends State<EditTicketDialog> {
                   for (var d in state.departments) d.name: d.id,
                 };
                 _isLoadingDepartments = false;
-                // تهيئة المختار إذا كان موجوداً (خاصة في التعديل)
+                // Initialize selection if it exists (especially in Edit)
                 if (_selectedDepartment != null &&
                     _departmentItems.contains(_selectedDepartment)) {
-                  // جيد، يحتفظ بالقيمة الموجودة
+                  // Keep existing value
                 } else {
                   _selectedDepartment = 'Unassigned';
                 }
@@ -329,7 +327,7 @@ class _EditTicketDialogState extends State<EditTicketDialog> {
                       _buildPriorityAndCategoryRow(),
                       SizedBox(height: Sizes.paddingMedium),
 
-                      // قسم التعيين الجديد (Toggle + Dropdown)
+                      // Assignment section (Toggle + Dropdown)
                       Text(
                         'Assign To',
                         style: TextStyle(
@@ -340,7 +338,7 @@ class _EditTicketDialogState extends State<EditTicketDialog> {
                       SizedBox(height: Sizes.spacingXSmall),
                       _buildAssigneeToggle(),
                       SizedBox(height: Sizes.paddingMedium),
-                      _buildAssigneeDropdown(), // يظهر بناءً على الاختيار
+                      _buildAssigneeDropdown(), // Appears based on choice
 
                       SizedBox(height: Sizes.paddingMedium),
                       _buildAttachments(),
@@ -365,7 +363,7 @@ class _EditTicketDialogState extends State<EditTicketDialog> {
         Expanded(
           child: _buildToggleButton(
             label: 'Department',
-            icon: Icons.domain, // أيقونة المبنى
+            icon: Icons.domain, // Building icon
             isSelected: !_isEmployeeSelected,
             onTap: () => setState(() => _isEmployeeSelected = false),
           ),
@@ -374,7 +372,7 @@ class _EditTicketDialogState extends State<EditTicketDialog> {
         Expanded(
           child: _buildToggleButton(
             label: 'Employee',
-            icon: Icons.people_outline, // أيقونة الأشخاص
+            icon: Icons.people_outline, // People icon
             isSelected: _isEmployeeSelected,
             onTap: () => setState(() => _isEmployeeSelected = true),
           ),
@@ -395,11 +393,9 @@ class _EditTicketDialogState extends State<EditTicketDialog> {
       child: Container(
         padding: EdgeInsets.symmetric(vertical: 10.h),
         decoration: BoxDecoration(
-          // تغيير اللون بناءً على الاختيار (غامق للمختار، شفاف لغير المختار)
+          // Color changes based on selection
           color: isSelected
-              ? const Color(
-                  0xFF155E75,
-                ) // لون غامق مشابه للصورة (Dark Cyan/Blue)
+              ? const Color(0xFF155E75) // Dark Cyan/Blue color
               : Colors.white.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(Sizes.borderRadiusMedium),
           border: Border.all(
@@ -440,7 +436,7 @@ class _EditTicketDialogState extends State<EditTicketDialog> {
     }
 
     if (_isEmployeeSelected) {
-      // عرض قائمة الموظفين
+      // Employees list
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -465,7 +461,7 @@ class _EditTicketDialogState extends State<EditTicketDialog> {
         ],
       );
     } else {
-      // عرض قائمة الأقسام
+      // Departments list
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

@@ -6,7 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/constants/colors.dart';
 import '../../../../core/constants/sizes.dart';
-import '../../cubit/ticket_cubit.dart';
+import '../cubit/ticket_cubit.dart';
 import '../../../../core/services/api_service.dart';
 import '../../domain/entities/ticket_entity.dart';
 
@@ -51,10 +51,10 @@ class TicketDetailsDialog extends StatefulWidget {
 class _TicketDetailsDialogState extends State<TicketDetailsDialog> {
   final _commentController = TextEditingController();
 
-  // تنظيف المعرف من علامة # للاستخدام في الـ API
+  // Clean ID from '#' for API use
   String get cleanId => widget.id.replaceAll('#', '');
 
-  // جلب معرف المستخدم الحالي من ApiService للمقارنة
+  // Get current user ID from ApiService for comparison
   final int? currentUserId = ApiService.currentUserId;
 
   @override
@@ -68,27 +68,26 @@ class _TicketDetailsDialogState extends State<TicketDetailsDialog> {
     return BlocConsumer<TicketCubit, TicketState>(
       listener: (context, state) {
         if (state is TicketOperationSuccess) {
-          // يمكن إضافة رسالة نجاح هنا إذا أردت
-          // ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(state.message)));
+          // Success message can be added here if needed
         }
       },
       builder: (context, state) {
-        // إدارة القائمة محلياً لتحديثها فورياً عند وصول بيانات جديدة
+        // Manage list locally for immediate UI update on new data
         List<TicketComment> displayComments = widget.comments;
         List<TicketAttachment> displayAttachments = widget.attachments;
 
         if (state is TicketsLoaded) {
           try {
-            // البحث عن التيكت الحالي في القائمة المحدثة
+            // Find current ticket in the updated list
             final updatedTicket = state.tickets.firstWhere(
               (t) => t.id.toString() == cleanId,
             );
 
-            // تحديث قائمة التعليقات من البيانات الجديدة
+            // Update comments and attachments from fresh data
             displayComments = updatedTicket.comments;
             displayAttachments = updatedTicket.attachments;
           } catch (e) {
-            // في حال عدم العثور على التيكت (مثلاً تم حذفه)، نبقي البيانات القديمة
+            // Keep old data if ticket is not found (e.g., deleted)
           }
         }
 
@@ -490,12 +489,11 @@ class _TicketDetailsDialogState extends State<TicketDetailsDialog> {
   }
 
   Widget _buildAttachmentItem(TicketAttachment attachment) {
-    // التحقق من صلاحية الحذف (فقط لصاحب التيكت)
-    // يجب تمرير createdById من الـ widget
+    // Check deletion permission (only for ticket owner)
     final bool canDelete =
         currentUserId != null && widget.createdById == currentUserId;
 
-    // استخراج التاريخ والوقت
+    // Format date and time
     final formattedDate =
         "${attachment.uploadedAt.day.toString().padLeft(2, '0')} "
         "${_getMonthName(attachment.uploadedAt.month)} "
@@ -516,7 +514,7 @@ class _TicketDetailsDialogState extends State<TicketDetailsDialog> {
       ),
       child: Row(
         children: [
-          // أيقونة الملف
+          // File Icon
           Container(
             padding: EdgeInsets.all(Sizes.paddingSmall),
             decoration: BoxDecoration(
@@ -531,7 +529,7 @@ class _TicketDetailsDialogState extends State<TicketDetailsDialog> {
           ),
           SizedBox(width: Sizes.paddingMedium),
 
-          // معلومات الملف
+          // File info
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -559,7 +557,7 @@ class _TicketDetailsDialogState extends State<TicketDetailsDialog> {
             ),
           ),
 
-          // زر التحميل (دائماً ظاهر)
+          // Download button (always visible)
           InkWell(
             onTap: () => _downloadAttachment(attachment),
             borderRadius: BorderRadius.circular(Sizes.borderRadiusSmall),
@@ -577,7 +575,7 @@ class _TicketDetailsDialogState extends State<TicketDetailsDialog> {
             ),
           ),
 
-          // زر الحذف (فقط لصاحب التيكت)
+          // Delete button (only for ticket owner)
           if (canDelete) ...[
             SizedBox(width: 8.w),
             InkWell(
@@ -602,7 +600,7 @@ class _TicketDetailsDialogState extends State<TicketDetailsDialog> {
     );
   }
 
-  // دالة لاختيار أيقونة الملف حسب الامتداد
+  // Select file icon based on extension
   IconData _getFileIcon(String fileName) {
     final extension = fileName.split('.').last.toLowerCase();
 
@@ -628,7 +626,7 @@ class _TicketDetailsDialogState extends State<TicketDetailsDialog> {
     }
   }
 
-  // دالة لإرجاع اسم الشهر
+  // Helper for month names
   String _getMonthName(int month) {
     const months = [
       'Jan',
@@ -647,10 +645,10 @@ class _TicketDetailsDialogState extends State<TicketDetailsDialog> {
     return months[month - 1];
   }
 
-  // دالة التحميل
+  // Download logic
   Future<void> _downloadAttachment(TicketAttachment attachment) async {
     try {
-      // إظهار رسالة البداية
+      // Show start message
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Row(
@@ -672,11 +670,11 @@ class _TicketDetailsDialogState extends State<TicketDetailsDialog> {
         ),
       );
 
-      // بناء الـ URL الكامل
+      // Build full URL
       final fullUrl =
           'https://dev.portal.mavoid.com/api/v2/${attachment.filePath}';
 
-      // استدعاء دالة التحميل من الـ Cubit
+      // Call download function from Cubit
       await context.read<TicketCubit>().downloadAttachment(
         fullUrl,
         attachment.fileName,
@@ -696,7 +694,7 @@ class _TicketDetailsDialogState extends State<TicketDetailsDialog> {
     }
   }
 
-  // دالة حذف المرفق
+  // Delete attachment logic
   void _showDeleteAttachmentDialog(TicketAttachment attachment) {
     showDialog(
       context: context,
@@ -720,7 +718,7 @@ class _TicketDetailsDialogState extends State<TicketDetailsDialog> {
           ),
           TextButton(
             onPressed: () {
-              // استدعاء دالة الحذف من الـ Cubit
+              // Call delete function from Cubit
               context.read<TicketCubit>().deleteAttachment(attachment.id);
               Navigator.pop(context);
             },
