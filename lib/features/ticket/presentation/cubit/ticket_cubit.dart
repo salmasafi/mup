@@ -25,8 +25,11 @@ class TicketCubit extends Cubit<TicketState> {
     this.downloadAttachmentUseCase,
   ) : super(TicketInitial());
 
-  Future<void> loadTickets({String filterType = 'All'}) async {
-    emit(TicketLoading());
+  Future<void> loadTickets({
+    String filterType = 'All',
+    bool showLoading = true,
+  }) async {
+    if (showLoading) emit(TicketLoading());
     final result = await getTicketsUseCase(
       GetTicketsParams(filterType: filterType),
     );
@@ -57,7 +60,7 @@ class TicketCubit extends Cubit<TicketState> {
     );
     result.fold((failure) => emit(TicketError(failure.message)), (_) async {
       emit(const TicketOperationSuccess("Ticket created successfully"));
-      await loadTickets();
+      await loadTickets(showLoading: false);
     });
   }
 
@@ -70,30 +73,33 @@ class TicketCubit extends Cubit<TicketState> {
         updateData['status'] == 'In Progress') {
       updateData['status'] = 'In_Progress';
     }
+    emit(TicketLoading());
     final result = await updateTicketUseCase(
       UpdateTicketParams(id: id, updateData: updateData, files: files),
     );
     result.fold((failure) => emit(TicketError(failure.message)), (_) async {
       emit(const TicketOperationSuccess("Ticket updated successfully"));
-      await loadTickets();
+      await loadTickets(showLoading: false);
     });
   }
 
   Future<void> deleteTicket(int id) async {
+    emit(TicketLoading());
     final result = await deleteTicketUseCase(DeleteTicketParams(id));
     result.fold((failure) => emit(TicketError(failure.message)), (_) async {
       emit(const TicketOperationSuccess("Ticket deleted successfully"));
-      await loadTickets();
+      await loadTickets(showLoading: false);
     });
   }
 
   Future<void> addComment(String ticketId, String commentText) async {
+    emit(TicketLoading());
     final result = await addCommentUseCase(
       AddCommentParams(ticketId: ticketId, commentText: commentText),
     );
     result.fold((failure) => emit(TicketError(failure.message)), (_) async {
       emit(const TicketOperationSuccess("Comment added"));
-      await loadTickets();
+      await loadTickets(showLoading: false);
     });
   }
 

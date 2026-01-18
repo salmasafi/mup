@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../core/helpers/snack_bar_helper.dart';
 import '../../../../core/constants/colors.dart';
 import '../../../../core/constants/sizes.dart';
 import '../../../../core/widgets/custom_button.dart';
@@ -182,16 +183,6 @@ class _EditTicketDialogState extends State<EditTicketDialog> {
     log('Sending data: $data');
     log('Files count: ${_selectedFiles.length}');
 
-    // Show loading indicator
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => const Dialog(
-        backgroundColor: Colors.transparent,
-        child: Center(child: CircularProgressIndicator(color: Colors.white)),
-      ),
-    );
-
     if (isEditing) {
       context.read<TicketCubit>().updateTicket(
         widget.ticket!.id,
@@ -204,19 +195,10 @@ class _EditTicketDialogState extends State<EditTicketDialog> {
         files: _selectedFiles.isEmpty ? null : _selectedFiles,
       );
     }
-
-    context.pop();
   }
 
   void _showErrorSnackBar(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        backgroundColor: AppColors.error,
-        behavior: SnackBarBehavior.floating,
-        margin: EdgeInsets.all(Sizes.paddingMedium),
-      ),
-    );
+    SnackBarHelper.showError(context, message);
   }
 
   @override
@@ -245,11 +227,9 @@ class _EditTicketDialogState extends State<EditTicketDialog> {
                 }
               });
             } else if (state is EmployeeError) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text('Failed to load employees: ${state.message}'),
-                  backgroundColor: Colors.red,
-                ),
+              SnackBarHelper.showError(
+                context,
+                'Failed to load employees: ${state.message}',
               );
             }
           },
@@ -274,12 +254,52 @@ class _EditTicketDialogState extends State<EditTicketDialog> {
                 }
               });
             } else if (state is DepartmentError) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text('Failed to load departments: ${state.message}'),
-                  backgroundColor: Colors.red,
+              SnackBarHelper.showError(
+                context,
+                'Failed to load departments: ${state.message}',
+              );
+            }
+          },
+        ),
+        BlocListener<TicketCubit, TicketState>(
+          listener: (context, state) {
+            if (state is TicketLoading) {
+              showDialog(
+                context: context,
+                barrierDismissible: false,
+                builder: (context) => const Center(
+                  child: CircularProgressIndicator(color: Colors.white),
                 ),
               );
+            } else if (state is TicketOperationSuccess ||
+                state is TicketError ||
+                state is TicketsLoaded) {
+              // Pop loading dialog if it's showing
+              // We use a try-pop to avoid popping the wrong thing if dialog was closed by user (unlikely here)
+              // or just check if it's currently showing if possible.
+              Navigator.of(context, rootNavigator: true).pop();
+
+              if (state is TicketsLoaded)
+                return; // Silent dismissal for reloads
+
+              final isSuccess = state is TicketOperationSuccess;
+              final message = isSuccess
+                  ? (isEditing
+                        ? 'Ticket updated successfully'
+                        : 'Ticket created successfully')
+                  : (state as TicketError).message;
+
+              if (isSuccess) {
+                SnackBarHelper.showSuccess(context, message);
+              } else {
+                SnackBarHelper.showError(context, message);
+              }
+
+              // Close the Edit Dialog after a short delay to let the user see the result
+              // even if it's an error, as requested.
+              Future.delayed(const Duration(milliseconds: 500), () {
+                if (mounted) context.pop();
+              });
             }
           },
         ),

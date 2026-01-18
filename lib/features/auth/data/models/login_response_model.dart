@@ -1,19 +1,16 @@
-import 'package:equatable/equatable.dart';
+import '../../domain/repositories/auth_repository.dart';
 import 'app_model.dart';
 import 'user_model.dart';
 
-class LoginResponseModel extends Equatable {
-  final UserModel user;
-  final List<AppModel> apps;
-  final String token;
+class LoginResponseModel extends LoginResponse {
   final String jti;
 
   const LoginResponseModel({
-    required this.user,
-    required this.apps,
-    required this.token,
+    required UserModel user,
+    required List<AppModel> apps,
+    required String token,
     required this.jti,
-  });
+  }) : super(user: user, apps: apps, token: token);
 
   factory LoginResponseModel.fromJson(Map<String, dynamic> json) {
     return LoginResponseModel(
@@ -28,13 +25,13 @@ class LoginResponseModel extends Equatable {
 
   Map<String, dynamic> toJson() {
     return {
-      'user': user.toJson(),
-      'apps': apps.map((app) => app.toJson()).toList(),
+      'user': (user as UserModel).toJson(),
+      'apps': apps.map((app) => (app as AppModel).toJson()).toList(),
       'token': token,
       'jti': jti,
     };
   }
 
   @override
-  List<Object> get props => [user, apps, token, jti];
+  List<Object?> get props => [...super.props, jti];
 }

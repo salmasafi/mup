@@ -18,6 +18,7 @@ dependencies:
   injectable: ^2.4.2
   dartz: ^0.10.1
   dio: ^5.5.0
+  shared_preferences: ^2.2.3
   
   # Utils
   freezed_annotation: ^2.4.1
@@ -33,6 +34,7 @@ dependencies:
   badges: ^3.1.2
   timeago: ^3.6.1
   flutter_animate: ^4.5.0
+
 
 dev_dependencies:
   flutter_test:

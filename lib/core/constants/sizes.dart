@@ -11,9 +11,9 @@ class Sizes {
   static double get spacingXSmall => 4.w;
 
   // Font sizes
-  static double get fontSizeTitle => 24.sp;
-  static double get fontSizeSubtitle => 14.sp;
-  static double get fontSizeBody => 12.sp;
+  static double get fontSizeTitle => 26.sp;
+  static double get fontSizeSubtitle => 16.sp;
+  static double get fontSizeBody => 14.sp;
 
   // Radius
   static double get borderRadiusSmall => 8.r;

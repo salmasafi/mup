@@ -13,6 +13,10 @@ import 'core/theme/app_theme.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await configureDependencies();
+
+  // Initial session check
+  await getIt<AuthCubit>().checkSession();
+
   runApp(const MUPApp());
 }
 

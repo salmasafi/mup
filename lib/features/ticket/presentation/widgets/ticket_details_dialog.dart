@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../core/helpers/snack_bar_helper.dart';
 import '../../../../core/constants/colors.dart';
 import '../../../../core/constants/sizes.dart';
 import '../cubit/ticket_cubit.dart';
@@ -68,7 +69,9 @@ class _TicketDetailsDialogState extends State<TicketDetailsDialog> {
     return BlocConsumer<TicketCubit, TicketState>(
       listener: (context, state) {
         if (state is TicketOperationSuccess) {
-          // Success message can be added here if needed
+          SnackBarHelper.showSuccess(context, 'Operation successful');
+        } else if (state is TicketError) {
+          SnackBarHelper.showError(context, state.message);
         }
       },
       builder: (context, state) {
@@ -649,25 +652,9 @@ class _TicketDetailsDialogState extends State<TicketDetailsDialog> {
   Future<void> _downloadAttachment(TicketAttachment attachment) async {
     try {
       // Show start message
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Row(
-            children: [
-              SizedBox(
-                width: 20,
-                height: 20,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-                ),
-              ),
-              SizedBox(width: 16),
-              Expanded(child: Text('Downloading ${attachment.fileName}...')),
-            ],
-          ),
-          backgroundColor: AppColors.primary,
-          duration: Duration(seconds: 2),
-        ),
+      SnackBarHelper.show(
+        context,
+        message: 'Downloading ${attachment.fileName}...',
       );
 
       // Build full URL
@@ -683,12 +670,9 @@ class _TicketDetailsDialogState extends State<TicketDetailsDialog> {
       log('Download error: $e');
 
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Failed to download file: ${e.toString()}'),
-            backgroundColor: AppColors.error,
-            duration: Duration(seconds: 3),
-          ),
+        SnackBarHelper.showError(
+          context,
+          'Failed to download file: ${e.toString()}',
         );
       }
     }

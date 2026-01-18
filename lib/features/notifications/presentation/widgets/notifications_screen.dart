@@ -7,14 +7,15 @@ import '../cubit/notifications_cubit.dart';
 import '../cubit/notifications_state.dart';
 import 'notification_item.dart';
 
-class NotificationsPage extends StatefulWidget {
-  const NotificationsPage({super.key});
+class NotificationsScreen extends StatefulWidget {
+  const NotificationsScreen({super.key});
+  static const String routeName = '/notifications';
 
   @override
-  State<NotificationsPage> createState() => _NotificationsPageState();
+  State<NotificationsScreen> createState() => _NotificationsScreenState();
 }
 
-class _NotificationsPageState extends State<NotificationsPage> {
+class _NotificationsScreenState extends State<NotificationsScreen> {
   final _scrollController = ScrollController();
 
   @override
@@ -63,47 +64,116 @@ class _NotificationsPageState extends State<NotificationsPage> {
                 padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
                 child: Row(
                   children: [
-                    // Back Button
+                    // Circular Back Button
                     InkWell(
                       onTap: () => context.pop(),
-                      child: Icon(
-                        Icons.arrow_back,
-                        color: Colors.white,
-                        size: 24.sp,
+                      child: Container(
+                        padding: EdgeInsets.all(8.r),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withOpacity(0.15),
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(
+                          Icons.arrow_back,
+                          color: Colors.white,
+                          size: 20.sp,
+                        ),
                       ),
                     ),
                     SizedBox(width: 16.w),
 
                     // Bell Icon and Title
-                    Icon(
-                      Icons.notifications_outlined,
-                      color: Colors.white,
-                      size: 24.sp,
-                    ),
-                    SizedBox(width: 12.w),
-                    Text(
-                      'Notifications',
-                      style: TextStyle(
-                        color: AppColors.textPrimary,
-                        fontSize: 20.sp,
-                        fontWeight: FontWeight.w600,
-                        letterSpacing: 0.2,
-                      ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Icon(
+                              Icons.notifications_none_outlined,
+                              color: Colors.white,
+                              size: 24.sp,
+                            ),
+                            SizedBox(width: 12.w),
+                            Text(
+                              'Notifications',
+                              style: TextStyle(
+                                color: AppColors.textPrimary,
+                                fontSize: 22.sp,
+                                fontWeight: FontWeight.bold,
+                                letterSpacing: 0.2,
+                              ),
+                            ),
+                          ],
+                        ),
+                        BlocBuilder<NotificationsCubit, NotificationsState>(
+                          builder: (context, state) {
+                            final count = state is NotificationsLoaded
+                                ? state.unreadCount
+                                : 0;
+                            return Padding(
+                              padding: EdgeInsets.only(left: 36.w),
+                              child: Text(
+                                '$count unread',
+                                style: TextStyle(
+                                  color: AppColors.textSecondary.withOpacity(
+                                    0.8,
+                                  ),
+                                  fontSize: 14.sp,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                      ],
                     ),
                     const Spacer(),
 
-                    // Test Button
-                    TextButton(
-                      onPressed: () => context
-                          .read<NotificationsCubit>()
-                          .simulateNotification(),
-                      child: Text(
-                        'Test',
-                        style: TextStyle(
-                          color: Colors.white.withOpacity(0.8),
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
+                    // Mark all as read button
+                    BlocBuilder<NotificationsCubit, NotificationsState>(
+                      builder: (context, state) {
+                        final count = state is NotificationsLoaded
+                            ? state.unreadCount
+                            : 0;
+                        if (count == 0) return const SizedBox.shrink();
+
+                        return InkWell(
+                          onTap: () => context
+                              .read<NotificationsCubit>()
+                              .markAllAsRead(),
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 16.w,
+                              vertical: 8.h,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Colors.black.withOpacity(0.2),
+                              borderRadius: BorderRadius.circular(20.r),
+                              border: Border.all(
+                                color: Colors.white.withOpacity(0.1),
+                              ),
+                            ),
+                            child: Row(
+                              children: [
+                                Icon(
+                                  Icons.check,
+                                  color: Colors.white70,
+                                  size: 16.sp,
+                                ),
+                                SizedBox(width: 8.w),
+                                Text(
+                                  'Mark all as read',
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 13.sp,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      },
                     ),
                   ],
                 ),
@@ -193,44 +263,26 @@ class _NotificationsPageState extends State<NotificationsPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Header
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'All Notifications',
-                    style: TextStyle(
-                      fontSize: 18.sp,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.textPrimary,
-                    ),
-                  ),
-                  SizedBox(height: 4.h),
-                  Text(
-                    'Past 7 days',
-                    style: TextStyle(
-                      fontSize: 12.sp,
-                      color: AppColors.textSecondary,
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
-                ],
-              ),
-              if (state.unreadCount > 0)
-                TextButton(
-                  onPressed: () {
-                    context.read<NotificationsCubit>().markAllAsRead();
-                  },
-                  child: Text(
-                    'Mark all read',
-                    style: TextStyle(
-                      color: AppColors.primaryLight,
-                      fontSize: 12.sp,
-                    ),
-                  ),
+              Text(
+                'All Notifications',
+                style: TextStyle(
+                  fontSize: 17.sp,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.textPrimary,
                 ),
+              ),
+              SizedBox(height: 4.h),
+              Text(
+                'Your notifications from the past 7 days',
+                style: TextStyle(
+                  fontSize: 13.sp,
+                  color: AppColors.textSecondary.withOpacity(0.8),
+                  fontWeight: FontWeight.w400,
+                ),
+              ),
             ],
           ),
           SizedBox(height: 20.h),
@@ -294,17 +346,22 @@ class _NotificationsPageState extends State<NotificationsPage> {
             context.read<NotificationsCubit>().loadNotifications(refresh: true),
         child: ListView.separated(
           controller: _scrollController,
-          itemCount: state.notifications.length + (state.hasMore ? 1 : 0),
+          itemCount:
+              state.notifications.length +
+              (state.hasMore ? 1 : 1), // Always 1 extra for indicator
           separatorBuilder: (context, index) =>
               Divider(height: 1, color: AppColors.textPrimary.withOpacity(0.1)),
           itemBuilder: (context, index) {
             if (index >= state.notifications.length) {
-              return const Center(
-                child: Padding(
-                  padding: EdgeInsets.all(8.0),
-                  child: CircularProgressIndicator(),
-                ),
-              );
+              if (state.hasMore) {
+                return const Center(
+                  child: Padding(
+                    padding: EdgeInsets.all(8.0),
+                    child: CircularProgressIndicator(),
+                  ),
+                );
+              }
+              return _buildEndIndicator();
             }
 
             final notification = state.notifications[index];
@@ -321,24 +378,8 @@ class _NotificationsPageState extends State<NotificationsPage> {
                     case 'ticket_updated':
                     case 'ticket_commented':
                       if (data['ticketId'] != null) {
-                        // Assuming ticket details route supports query or path param
-                        // Currently strictly TicketsScreen is main list.
-                        // Ideally: context.push('/tickets/details/${data['ticketId']}');
-                        // For now, go to tickets screen, maybe pass filter?
                         context.push('/tickets');
                       }
-                      break;
-
-                    case 'order_created':
-                    case 'order_updated':
-                    case 'order_approved':
-                    case 'order_rejected':
-                      // Placeholder for order routes
-                      // context.push('/orders/${data['orderId']}');
-                      break;
-
-                    case 'document_shared':
-                      // context.push('/documents/${data['documentId']}');
                       break;
                   }
                 }
@@ -353,6 +394,26 @@ class _NotificationsPageState extends State<NotificationsPage> {
             );
           },
         ),
+      ),
+    );
+  }
+
+  Widget _buildEndIndicator() {
+    return Container(
+      padding: EdgeInsets.symmetric(vertical: 24.h),
+      child: Column(
+        children: [
+          Divider(color: AppColors.textPrimary.withOpacity(0.1), height: 1),
+          SizedBox(height: 24.h),
+          Text(
+            "You've reached the end",
+            style: TextStyle(
+              color: AppColors.textSecondary.withOpacity(0.8),
+              fontSize: 14.sp,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+        ],
       ),
     );
   }

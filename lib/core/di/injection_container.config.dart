@@ -12,7 +12,10 @@
 import 'package:dio/dio.dart' as _i361;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
+import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
+import '../../features/auth/data/datasources/auth_local_data_source.dart'
+    as _i852;
 import '../../features/auth/data/datasources/auth_remote_data_source.dart'
     as _i107;
 import '../../features/auth/data/repositories/auth_repository_impl.dart'
@@ -74,15 +77,21 @@ import '../../features/ticket/domain/usecases/misc_ticket_usecase.dart'
     as _i1049;
 import '../../features/ticket/presentation/cubit/ticket_cubit.dart' as _i257;
 import 'network_module.dart' as _i567;
+import 'persistence_module.dart' as _i484;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
-  _i174.GetIt init({
+  Future<_i174.GetIt> init({
     String? environment,
     _i526.EnvironmentFilter? environmentFilter,
-  }) {
+  }) async {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
+    final persistenceModule = _$PersistenceModule();
     final networkModule = _$NetworkModule();
+    await gh.factoryAsync<_i460.SharedPreferences>(
+      () => persistenceModule.prefs,
+      preResolve: true,
+    );
     gh.lazySingleton<_i361.Dio>(() => networkModule.dio);
     gh.lazySingleton<_i279.DepartmentRemoteDataSource>(
       () => _i279.DepartmentRemoteDataSourceImpl(gh<_i361.Dio>()),
@@ -107,6 +116,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i279.DepartmentRemoteDataSource>(),
       ),
     );
+    gh.lazySingleton<_i852.AuthLocalDataSource>(
+      () => _i852.AuthLocalDataSourceImpl(gh<_i460.SharedPreferences>()),
+    );
     gh.lazySingleton<_i219.EmployeeRepository>(
       () => _i346.EmployeeRepositoryImpl(gh<_i188.EmployeeRemoteDataSource>()),
     );
@@ -115,9 +127,6 @@ extension GetItInjectableX on _i174.GetIt {
         remoteDataSource: gh<_i951.NotificationsRemoteDataSource>(),
         webSocketDataSource: gh<_i323.NotificationsWebSocketDataSource>(),
       ),
-    );
-    gh.lazySingleton<_i787.AuthRepository>(
-      () => _i153.AuthRepositoryImpl(gh<_i107.AuthRemoteDataSource>()),
     );
     gh.lazySingleton<_i980.TicketRepository>(
       () => _i650.TicketRepositoryImpl(gh<_i148.TicketRemoteDataSource>()),
@@ -145,6 +154,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i179.GetEmployeesUseCase>(
       () => _i179.GetEmployeesUseCase(gh<_i219.EmployeeRepository>()),
+    );
+    gh.lazySingleton<_i787.AuthRepository>(
+      () => _i153.AuthRepositoryImpl(
+        gh<_i107.AuthRemoteDataSource>(),
+        gh<_i852.AuthLocalDataSource>(),
+      ),
     );
     gh.lazySingleton<_i621.ConnectWebSocketUseCase>(
       () => _i621.ConnectWebSocketUseCase(gh<_i563.NotificationsRepository>()),
@@ -177,6 +192,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i188.LoginUseCase>(
       () => _i188.LoginUseCase(gh<_i787.AuthRepository>()),
     );
+    gh.factory<_i117.AuthCubit>(
+      () => _i117.AuthCubit(gh<_i787.AuthRepository>()),
+    );
     gh.factory<_i257.TicketCubit>(
       () => _i257.TicketCubit(
         gh<_i915.GetTicketsUseCase>(),
@@ -190,11 +208,10 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i680.EmployeeCubit>(
       () => _i680.EmployeeCubit(gh<_i179.GetEmployeesUseCase>()),
     );
-    gh.factory<_i117.AuthCubit>(
-      () => _i117.AuthCubit(gh<_i188.LoginUseCase>()),
-    );
     return this;
   }
 }
+
+class _$PersistenceModule extends _i484.PersistenceModule {}
 
 class _$NetworkModule extends _i567.NetworkModule {}

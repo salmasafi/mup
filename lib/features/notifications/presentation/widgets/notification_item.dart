@@ -39,67 +39,111 @@ class NotificationItem extends StatelessWidget {
           borderRadius: BorderRadius.circular(8.r),
           hoverColor: Colors.white.withOpacity(0.05),
           child: Padding(
-            padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 8.w),
+            padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 0.w),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildIcon(notification.type),
-                SizedBox(width: 14.w),
+                // Purple Dot for Unread (Strict Website Style)
+                Container(
+                  margin: EdgeInsets.only(top: 8.h, right: 16.w),
+                  width: 12.w,
+                  height: 12.w,
+                  decoration: BoxDecoration(
+                    color: notification.isRead
+                        ? Colors.transparent
+                        : const Color(
+                            0xFFA855F7,
+                          ), // Amethyst purple as seen in website
+                    shape: BoxShape.circle,
+                  ),
+                ),
+
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Expanded(
                             child: Text(
                               notification.title,
                               style: TextStyle(
-                                fontWeight: notification.isRead
-                                    ? FontWeight.w500
-                                    : FontWeight.w700,
-                                fontSize: 14.sp,
-                                color: notification.isRead
-                                    ? AppColors.textPrimary.withOpacity(0.9)
-                                    : AppColors.textPrimary,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 16.sp,
+                                color: AppColors.textPrimary,
                               ),
                             ),
                           ),
                           if (!notification.isRead)
                             Container(
-                              margin: EdgeInsets.only(left: 8.w, top: 2.h),
-                              width: 8.w,
-                              height: 8.w,
-                              decoration: const BoxDecoration(
-                                color: AppColors.priorityMedium,
-                                shape: BoxShape.circle,
+                              margin: EdgeInsets.only(left: 8.w),
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 10.w,
+                                vertical: 3.h,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppColors.primaryLight.withOpacity(0.15),
+                                borderRadius: BorderRadius.circular(12.r),
+                                border: Border.all(
+                                  color: AppColors.primaryLight.withOpacity(
+                                    0.3,
+                                  ),
+                                ),
+                              ),
+                              child: Text(
+                                'New',
+                                style: TextStyle(
+                                  color: AppColors.primaryLight,
+                                  fontSize: 11.sp,
+                                  fontWeight: FontWeight.bold,
+                                ),
                               ),
                             ),
                         ],
                       ),
-                      SizedBox(height: 4.h),
+                      SizedBox(height: 8.h),
                       Text(
                         notification.message,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 12.sp,
-                          color: AppColors.textSecondary,
+                          fontSize: 14.sp,
+                          color: AppColors.textSecondary.withOpacity(0.9),
                           height: 1.4,
                         ),
                       ),
-                      SizedBox(height: 6.h),
-                      Text(
-                        timeago.format(
-                          DateTime.fromMillisecondsSinceEpoch(
-                            notification.createdAt,
+                      SizedBox(height: 12.h),
+                      Row(
+                        children: [
+                          Text(
+                            _getJustNow(notification.createdAt),
+                            style: TextStyle(
+                              fontSize: 12.sp,
+                              color: AppColors.textPrimary,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
-                        ),
-                        style: TextStyle(
-                          fontSize: 10.sp,
-                          color: AppColors.textSecondary.withOpacity(0.6),
-                        ),
+                          SizedBox(width: 12.w),
+                          Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 10.w,
+                              vertical: 4.h,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withOpacity(0.08),
+                              borderRadius: BorderRadius.circular(12.r),
+                              border: Border.all(
+                                color: Colors.white.withOpacity(0.12),
+                              ),
+                            ),
+                            child: Text(
+                              _getTypeLabel(notification.type),
+                              style: TextStyle(
+                                color: AppColors.textSecondary,
+                                fontSize: 11.sp,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
@@ -112,46 +156,25 @@ class NotificationItem extends StatelessWidget {
     );
   }
 
-  Widget _buildIcon(String type) {
-    IconData iconData;
-    Color color;
+  String _getJustNow(int timestamp) {
+    final now = DateTime.now().millisecondsSinceEpoch;
+    final diff = now - timestamp;
+    if (diff < 60000) return 'Just now';
+    return timeago.format(DateTime.fromMillisecondsSinceEpoch(timestamp));
+  }
 
+  String _getTypeLabel(String type) {
     switch (type) {
       case NotificationTypes.ticketAssigned:
+        return 'ticket assigned';
       case NotificationTypes.ticketUpdated:
+        return 'ticket updated';
       case NotificationTypes.ticketCommented:
-        iconData = Icons.confirmation_number_outlined;
-        color = AppColors.statusInProgress;
-        break;
+        return 'comment added';
       case NotificationTypes.orderCreated:
-      case NotificationTypes.orderUpdated:
-      case NotificationTypes.orderApproved:
-      case NotificationTypes.orderRejected:
-        iconData = Icons.shopping_cart_outlined;
-        color = AppColors.statusClosed;
-        break;
-      case NotificationTypes.systemAlert:
-        iconData = Icons.warning_amber_rounded;
-        color = AppColors.error;
-        break;
-      case NotificationTypes.documentUploaded:
-      case NotificationTypes.documentShared:
-        iconData = Icons.description_outlined;
-        color = AppColors.primaryLight;
-        break;
+        return 'order created';
       default:
-        iconData = Icons.notifications_none_outlined;
-        color = AppColors.textSecondary;
+        return type.replaceAll('_', ' ');
     }
-
-    return Container(
-      padding: EdgeInsets.all(10.w),
-      decoration: BoxDecoration(
-        color: color.withOpacity(0.15),
-        shape: BoxShape.circle,
-        border: Border.all(color: color.withOpacity(0.3), width: 1.w),
-      ),
-      child: Icon(iconData, color: color, size: 20.sp),
-    );
   }
 }

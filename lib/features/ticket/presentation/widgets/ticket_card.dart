@@ -32,120 +32,124 @@ class TicketCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: EdgeInsets.only(bottom: 12.h),
-      padding: EdgeInsets.all(14.w),
-      decoration: BoxDecoration(
-        color: AppColors.cardBackground,
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onView,
         borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(
-          color: AppColors.textPrimary.withOpacity(0.1),
-          width: 0.5.w,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 4.r,
-            offset: Offset(0, 2.h),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Header: ID + Badges + Actions
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    id,
-                    style: TextStyle(
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors
-                          .primaryLight, // Changed from primary (dark) to primaryLight (bright)
-                      letterSpacing: 0.5,
-                    ),
-                  ),
-                  //Spacer(),
-                  _buildActionRow(),
-                ],
-              ),
-              SizedBox(width: 8.w),
-              Row(
-                children: [
-                  _buildMiniBadge(status),
-                  SizedBox(width: 6.w),
-                  _buildMiniBadge(priority),
-                  SizedBox(width: 6.w),
-                  _buildMiniBadge(category),
-                ],
+        child: Container(
+          margin: EdgeInsets.only(bottom: 12.h),
+          padding: EdgeInsets.all(14.w),
+          decoration: BoxDecoration(
+            color: AppColors.cardBackground,
+            borderRadius: BorderRadius.circular(12.r),
+            border: Border.all(
+              color: AppColors.textPrimary.withOpacity(0.1),
+              width: 0.5.w,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.05),
+                blurRadius: 4.r,
+                offset: Offset(0, 2.h),
               ),
             ],
           ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Header: ID + Badges + Actions
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        id,
+                        style: TextStyle(
+                          fontSize: 15.sp, // Increased from 14
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.primaryLight,
+                          letterSpacing: 0.5,
+                        ),
+                      ),
+                      _buildActionRow(),
+                    ],
+                  ),
+                  SizedBox(width: 8.w),
+                  Row(
+                    children: [
+                      _buildMiniBadge(status),
+                      SizedBox(width: 6.w),
+                      _buildMiniBadge(priority),
+                      SizedBox(width: 6.w),
+                      _buildMiniBadge(category),
+                    ],
+                  ),
+                ],
+              ),
 
-          SizedBox(height: 12.h),
+              SizedBox(height: 12.h),
 
-          // Title
-          Text(
-            title,
-            style: TextStyle(
-              fontSize: 16.sp,
-              fontWeight: FontWeight.w700,
-              color: AppColors.textPrimary,
-              height: 1.3,
-            ),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
+              // Title
+              Text(
+                title,
+                style: TextStyle(
+                  fontSize: 18.sp, // Increased from 16
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.textPrimary,
+                  height: 1.3,
+                ),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+
+              SizedBox(height: 12.h),
+              Divider(
+                height: 1,
+                color: AppColors.textPrimary.withValues(alpha: 0.1),
+              ),
+              SizedBox(height: 10.h),
+
+              // Footer Info (Responsive Grid)
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  if (constraints.maxWidth > 300) {
+                    // Wide layout - side by side
+                    return Row(
+                      children: [
+                        Expanded(
+                          child: _buildCompactInfo(Icons.person, createdBy),
+                        ),
+                        SizedBox(width: 12.w),
+                        Expanded(
+                          child: _buildCompactInfo(Icons.calendar_today, date),
+                        ),
+                      ],
+                    );
+                  } else {
+                    // Narrow layout - stacked
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _buildCompactInfo(Icons.person, createdBy),
+                        SizedBox(height: 6.h),
+                        _buildCompactInfo(Icons.calendar_today, date),
+                      ],
+                    );
+                  }
+                },
+              ),
+            ],
           ),
-
-          SizedBox(height: 12.h),
-          Divider(
-            height: 1,
-            color: AppColors.textPrimary.withValues(alpha: 0.1),
-          ),
-          SizedBox(height: 10.h),
-
-          // Footer Info (Responsive Grid)
-          LayoutBuilder(
-            builder: (context, constraints) {
-              if (constraints.maxWidth > 300) {
-                // Wide layout - side by side
-                return Row(
-                  children: [
-                    Expanded(child: _buildCompactInfo(Icons.person, createdBy)),
-                    SizedBox(width: 12.w),
-                    Expanded(
-                      child: _buildCompactInfo(Icons.calendar_today, date),
-                    ),
-                  ],
-                );
-              } else {
-                // Narrow layout - stacked
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _buildCompactInfo(Icons.person, createdBy),
-                    SizedBox(height: 6.h),
-                    _buildCompactInfo(Icons.calendar_today, date),
-                  ],
-                );
-              }
-            },
-          ),
-        ],
+        ),
       ),
     );
   }
 
   Widget _buildMiniBadge(Widget badge) {
-    // Wrapper to ensure badges are not too large if the original widget allows scaling,
-    // otherwise just returns the badge. Assuming status/priority widgets are reasonably sized.
-    // For strict UI, we might accept them as is if they are already styled primarily.
-    return Transform.scale(scale: 0.9, child: badge);
+    return Transform.scale(scale: 0.95, child: badge); // Slightly larger scale
   }
 
   Widget _buildCompactInfo(IconData icon, String text) {
@@ -153,7 +157,7 @@ class TicketCard extends StatelessWidget {
       children: [
         Icon(
           icon,
-          size: 16.sp,
+          size: 17.sp, // Increased from 16.sp
           color: AppColors.textSecondary.withValues(alpha: 0.8),
         ),
         SizedBox(width: 6.w),
@@ -161,7 +165,7 @@ class TicketCard extends StatelessWidget {
           child: Text(
             text,
             style: TextStyle(
-              fontSize: 13.sp,
+              fontSize: 15.sp, // Increased from 13.sp
               color: AppColors.textPrimary.withValues(alpha: 0.9),
               fontWeight: FontWeight.w600,
             ),

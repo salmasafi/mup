@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:mup_app/features/auth/presentation/views/login_screen.dart';
 import '../../../../core/constants/colors.dart';
 import '../../../../core/constants/sizes.dart';
 import '../../../../core/services/api_service.dart';
@@ -13,6 +14,7 @@ import '../../../notifications/presentation/cubit/notifications_state.dart';
 import '../cubit/ticket_cubit.dart';
 import '../../domain/entities/ticket_entity.dart';
 import '../../../notifications/presentation/cubit/notifications_cubit.dart';
+import '../../../auth/presentation/cubit/auth_cubit.dart';
 // import '../../model/ticket_model.dart'; // Removed as we use Entity
 
 import '../widgets/ticket_card.dart'; // Assuming specific widget file
@@ -21,6 +23,7 @@ import '../widgets/edit_ticket_dialog.dart';
 import '../widgets/delete_ticket_dialog.dart';
 import '../widgets/ticket_details_dialog.dart';
 import '../widgets/ticket_badges.dart'; // Assuming this exists or is part of utils
+import '../../../../core/helpers/snack_bar_helper.dart';
 
 class TicketsScreen extends StatefulWidget {
   const TicketsScreen({super.key});
@@ -109,17 +112,22 @@ class _TicketsScreenState extends State<TicketsScreen> {
               ticket.status); // Direct match for exact status values
 
       final matchesPriority =
-          _selectedPriority == 'All' || ticket.priority == _selectedPriority;
+          _selectedPriority == 'All' ||
+          ticket.priority == _selectedPriority ||
+          (_selectedPriority == 'Med' && ticket.priority == 'Medium');
 
       final matchesCategory =
           _selectedCategory == 'All' ||
           (_selectedCategory == 'Tech' && ticket.category == 'Technical') ||
           (_selectedCategory == 'Supp' && ticket.category == 'Support');
 
-      // 'My' vs 'All'
+      // 'All' vs 'My' (Created) vs 'Assigned'
       final matchesType =
           _selectedTicketType == 'All' ||
-          (ticket.assignedTo?.id == ApiService.currentUserId);
+          (_selectedTicketType == 'My' &&
+              ticket.createdBy.id == ApiService.currentUserId) ||
+          (_selectedTicketType == 'Assigned' &&
+              ticket.assignedTo?.id == ApiService.currentUserId);
 
       return matchesSearch &&
           matchesStatus &&
@@ -241,95 +249,96 @@ class _TicketsScreenState extends State<TicketsScreen> {
             children: [
               _buildMobileTopBar(),
               Expanded(
-                child: BlocConsumer<TicketCubit, TicketState>(
-                  listener: (context, state) {
-                    if (state is TicketError) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(state.message),
-                          backgroundColor: AppColors.error,
+                child: MultiBlocListener(
+                  listeners: [
+                    BlocListener<AuthCubit, AuthState>(
+                      listener: (context, state) {
+                        if (state is AuthInitial) {
+                          context.go(LoginScreen.routeName);
+                        }
+                      },
+                    ),
+                  ],
+                  child: BlocConsumer<TicketCubit, TicketState>(
+                    listener: (context, state) {
+                      if (state is TicketError) {
+                        SnackBarHelper.showError(context, state.message);
+                      }
+                      if (state is TicketOperationSuccess) {
+                        SnackBarHelper.showSuccess(context, state.message);
+                      }
+                    },
+                    builder: (context, state) {
+                      if (state is TicketLoading) {
+                        return const Center(
+                          child: CircularProgressIndicator(color: Colors.white),
+                        );
+                      }
+
+                      List<Ticket> currentTickets = [];
+                      if (state is TicketsLoaded) {
+                        currentTickets = state.tickets;
+                      }
+
+                      // Apply local filters
+                      final filteredList = _getFilteredTickets(currentTickets);
+
+                      final total = currentTickets.length;
+                      final open = currentTickets
+                          .where((t) => t.status == 'Open')
+                          .length;
+                      final progress = currentTickets
+                          .where(
+                            (t) =>
+                                t.status == 'In_Progress' ||
+                                t.status == 'In Progress',
+                          )
+                          .length;
+                      final closed = currentTickets
+                          .where((t) => t.status == 'Closed')
+                          .length;
+
+                      return SingleChildScrollView(
+                        padding: EdgeInsets.fromLTRB(
+                          Sizes.paddingMedium,
+                          Sizes.paddingMedium,
+                          Sizes.paddingMedium,
+                          80.h, // Bottom padding for FAB
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            _buildHeader()
+                                .animate()
+                                .fadeIn(duration: 400.ms)
+                                .slideX(begin: -0.1),
+                            SizedBox(height: Sizes.paddingMedium),
+                            _buildSearchField()
+                                .animate()
+                                .fadeIn(delay: 100.ms)
+                                .slideY(begin: 0.1),
+                            SizedBox(height: Sizes.paddingMedium),
+                            _buildStatsCards(
+                              total,
+                              open,
+                              progress,
+                              closed,
+                            ).animate().fadeIn(delay: 200.ms).scale(),
+                            SizedBox(height: Sizes.paddingMedium),
+                            _buildFiltersRow().animate().fadeIn(delay: 300.ms),
+                            SizedBox(height: Sizes.paddingMedium),
+
+                            // _buildCreateButton removed in favor of FAB
+                            _buildResultsHeader(
+                              filteredList.length,
+                            ).animate().fadeIn(delay: 400.ms),
+                            SizedBox(height: Sizes.paddingMedium),
+                            _buildTicketsList(filteredList),
+                          ],
                         ),
                       );
-                    }
-                    if (state is TicketOperationSuccess) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(state.message),
-                          backgroundColor: Colors.green,
-                        ),
-                      );
-                    }
-                  },
-                  builder: (context, state) {
-                    if (state is TicketLoading) {
-                      return const Center(
-                        child: CircularProgressIndicator(color: Colors.white),
-                      );
-                    }
-
-                    List<Ticket> currentTickets = [];
-                    if (state is TicketsLoaded) {
-                      currentTickets = state.tickets;
-                    }
-
-                    // Apply local filters
-                    final filteredList = _getFilteredTickets(currentTickets);
-
-                    final total = currentTickets.length;
-                    final open = currentTickets
-                        .where((t) => t.status == 'Open')
-                        .length;
-                    final progress = currentTickets
-                        .where(
-                          (t) =>
-                              t.status == 'In_Progress' ||
-                              t.status == 'In Progress',
-                        )
-                        .length;
-                    final closed = currentTickets
-                        .where((t) => t.status == 'Closed')
-                        .length;
-
-                    return SingleChildScrollView(
-                      padding: EdgeInsets.fromLTRB(
-                        Sizes.paddingMedium,
-                        Sizes.paddingMedium,
-                        Sizes.paddingMedium,
-                        80.h, // Bottom padding for FAB
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          _buildHeader()
-                              .animate()
-                              .fadeIn(duration: 400.ms)
-                              .slideX(begin: -0.1),
-                          SizedBox(height: Sizes.paddingMedium),
-                          _buildSearchField()
-                              .animate()
-                              .fadeIn(delay: 100.ms)
-                              .slideY(begin: 0.1),
-                          SizedBox(height: Sizes.paddingMedium),
-                          _buildStatsCards(
-                            total,
-                            open,
-                            progress,
-                            closed,
-                          ).animate().fadeIn(delay: 200.ms).scale(),
-                          SizedBox(height: Sizes.paddingMedium),
-                          _buildFiltersRow().animate().fadeIn(delay: 300.ms),
-                          SizedBox(height: Sizes.paddingMedium),
-
-                          // _buildCreateButton removed in favor of FAB
-                          _buildResultsHeader(
-                            filteredList.length,
-                          ).animate().fadeIn(delay: 400.ms),
-                          SizedBox(height: Sizes.paddingMedium),
-                          _buildTicketsList(filteredList),
-                        ],
-                      ),
-                    );
-                  },
+                    },
+                  ),
                 ),
               ),
             ],
@@ -412,6 +421,15 @@ class _TicketsScreenState extends State<TicketsScreen> {
               );
             },
           ),
+          SizedBox(width: 8.w),
+          IconButton(
+            onPressed: () {
+              context.read<AuthCubit>().logout();
+            },
+            icon: Icon(Icons.logout_rounded, color: Colors.white, size: 22.sp),
+            padding: EdgeInsets.zero,
+            constraints: BoxConstraints(),
+          ),
         ],
       ),
     );
@@ -489,9 +507,14 @@ class _TicketsScreenState extends State<TicketsScreen> {
       padding: EdgeInsets.symmetric(horizontal: Sizes.paddingSmall),
       child: Row(
         children: [
-          _buildFilterGroup('Type', ['All', 'My'], _selectedTicketType, (val) {
-            if (val != null) _onTicketTypeChanged(val);
-          }),
+          _buildFilterGroup(
+            'Visibility',
+            ['All', 'My', 'Assigned'],
+            _selectedTicketType,
+            (val) {
+              if (val != null) _onTicketTypeChanged(val);
+            },
+          ),
           _buildVerticalDivider(),
           _buildFilterGroup(
             'Status',
@@ -529,10 +552,13 @@ class _TicketsScreenState extends State<TicketsScreen> {
 
   Widget _buildVerticalDivider() {
     return Container(
-      height: 24.h,
-      width: 1.w,
-      margin: EdgeInsets.symmetric(horizontal: Sizes.paddingMedium),
-      color: AppColors.textPrimary.withOpacity(0.1),
+      height: 20.h,
+      width: 1.5.w,
+      margin: EdgeInsets.symmetric(horizontal: 16.w),
+      decoration: BoxDecoration(
+        color: AppColors.textPrimary.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(1.r),
+      ),
     );
   }
 
@@ -542,46 +568,62 @@ class _TicketsScreenState extends State<TicketsScreen> {
     String selectedValue,
     Function(String?) onSelected,
   ) {
-    return Row(
-      children: options.map((option) {
-        final isSelected = selectedValue == option;
-        return Padding(
-          padding: EdgeInsets.only(right: 8.w),
-          child: Material(
-            color: Colors.transparent,
-            child: InkWell(
-              onTap: () {
-                if (!isSelected) onSelected(option);
-              },
-              borderRadius: BorderRadius.circular(8.r),
-              child: AnimatedContainer(
-                duration: 200.ms,
-                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
-                decoration: BoxDecoration(
-                  color: isSelected ? AppColors.primary : Colors.transparent,
-                  borderRadius: BorderRadius.circular(8.r),
-                  border: Border.all(
-                    color: isSelected
-                        ? AppColors.primary
-                        : AppColors.textPrimary.withOpacity(0.2),
-                    width: 1.w,
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 4.h),
+      decoration: BoxDecoration(
+        color: AppColors.textPrimary.withValues(alpha: 0.04),
+        borderRadius: BorderRadius.circular(12.r),
+      ),
+      child: Row(
+        children: options.map((option) {
+          final isSelected = selectedValue == option;
+          return Padding(
+            padding: EdgeInsets.symmetric(horizontal: 2.w),
+            child: Material(
+              color: Colors.transparent,
+              child: InkWell(
+                onTap: () {
+                  if (!isSelected) onSelected(option);
+                },
+                borderRadius: BorderRadius.circular(10.r),
+                child: AnimatedContainer(
+                  duration: 250.ms,
+                  curve: Curves.easeOutCubic,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 16.w,
+                    vertical: 10.h,
                   ),
-                ),
-                child: Text(
-                  option,
-                  style: TextStyle(
-                    fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
-                    fontSize: Sizes.fontSizeBody,
-                    color: isSelected
-                        ? Colors.white
-                        : AppColors.textPrimary.withOpacity(0.8),
+                  decoration: BoxDecoration(
+                    color: isSelected ? AppColors.primary : Colors.transparent,
+                    borderRadius: BorderRadius.circular(10.r),
+                    boxShadow: [
+                      if (isSelected)
+                        BoxShadow(
+                          color: AppColors.primary.withValues(alpha: 0.3),
+                          blurRadius: 8,
+                          offset: const Offset(0, 4),
+                        ),
+                    ],
+                  ),
+                  child: Text(
+                    option,
+                    style: TextStyle(
+                      fontWeight: isSelected
+                          ? FontWeight.w700
+                          : FontWeight.w500,
+                      fontSize: 13.sp,
+                      color: isSelected
+                          ? Colors.white
+                          : AppColors.textPrimary.withValues(alpha: 0.6),
+                      letterSpacing: 0.2,
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-        );
-      }).toList(),
+          );
+        }).toList(),
+      ),
     );
   }
 
@@ -676,7 +718,7 @@ class _TicketsScreenState extends State<TicketsScreen> {
                 _selectedStatus = 'All';
                 _selectedPriority = 'All';
                 _selectedCategory = 'All';
-                _selectedTicketType = 'My';
+                _selectedTicketType = 'All';
               });
             },
             borderRadius: BorderRadius.circular(Sizes.borderRadiusMedium),

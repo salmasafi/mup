@@ -2,7 +2,7 @@ import 'package:go_router/go_router.dart';
 import '../../features/auth/presentation/views/login_screen.dart';
 import '../../features/home/presentation/views/home_screen.dart';
 import '../../features/ticket/presentation/view/tickets_screen.dart';
-import '../../features/notifications/presentation/widgets/notifications_page.dart';
+import '../../features/notifications/presentation/widgets/notifications_screen.dart';
 
 final GoRouter router = GoRouter(
   initialLocation: LoginScreen.routeName, // Starting route
@@ -20,8 +20,8 @@ final GoRouter router = GoRouter(
       builder: (context, state) => const TicketsScreen(),
     ),
     GoRoute(
-      path: '/notifications',
-      builder: (context, state) => const NotificationsPage(),
+      path: NotificationsScreen.routeName,
+      builder: (context, state) => const NotificationsScreen(),
     ),
     // GoRoute(
     //   path: '/details/:id',  // Path param example

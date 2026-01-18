@@ -3,8 +3,7 @@ import 'dart:io';
 import 'package:http/http.dart' as http;
 
 class ApiService {
-  static String? userToken =
-      'eyJhbGciOiJIUzI1NiIsImtpZCI6Im5JTnM1eDVlL054WkFjQkYiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL3lqaGp0YXhldHhud2prdGJvYXB6LnN1cGFiYXNlLmNvL2F1dGgvdjEiLCJzdWIiOiI2ZjVmYmNiYi0wOTVhLTQyNjYtODViNi04OTM5NjY4ZWMwYTMiLCJhdWQiOiJhdXRoZW50aWNhdGVkIiwiZXhwIjoxNzY4NTkwMjY5LCJpYXQiOjE3Njg1ODY2NjksImVtYWlsIjoic3R1ZGVudCsxNzY4NTg2NjY4QGV4YW1wbGUuY29tIiwicGhvbmUiOiIiLCJhcHBfbWV0YWRhdGEiOnsicHJvdmlkZXIiOiJlbWFpbCIsInByb3ZpZGVycyI6WyJlbWFpbCJdfSwidXNlcl9tZXRhZGF0YSI6eyJlbWFpbCI6InN0dWRlbnQrMTc2ODU4NjY2OEBleGFtcGxlLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjp0cnVlLCJncmFkZSI6IjEwIiwibmFtZSI6IlRlc3QgU3R1ZGVudCIsInBob25lX3ZlcmlmaWVkIjpmYWxzZSwicm9sZSI6InN0dWRlbnQiLCJzY2hvb2wiOiJUZXN0IEhpZ2giLCJzdWIiOiI2ZjVmYmNiYi0wOTVhLTQyNjYtODViNi04OTM5NjY4ZWMwYTMifSwicm9sZSI6ImF1dGhlbnRpY2F0ZWQiLCJhYWwiOiJhYWwxIiwiYW1yIjpbeyJtZXRob2QiOiJwYXNzd29yZCIsInRpbWVzdGFtcCI6MTc2ODU4NjY2OX1dLCJzZXNzaW9uX2lkIjoiMTIzNzM4NGEtNDIyYS00ZjUwLThhZmEtODRmMTkxYWNiNjg1IiwiaXNfYW5vbnltb3VzIjpmYWxzZX0.pzo2DdD0GDLPnrR8xsm6Q0ruDtD-c49rJoaiRekv2yA';
+  static String? userToken;
   static String? _appSubdomain;
 
   static int? _currentUserId; // Current user ID variable
@@ -137,5 +136,7 @@ class ApiService {
   static void clear() {
     userToken = null;
     _appSubdomain = null;
+    _currentUserId = null;
+    _currentAppId = null;
   }
 }
